@@ -20,14 +20,23 @@ html,body{height:100%;background:var(--paper);font-family:'Zen Kaku Gothic New',
 .app-header{height:var(--header-h);background:var(--cream);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 18px;gap:12px;flex-shrink:0;position:relative;z-index:10;}
 .app-header .back-btn{width:34px;height:34px;border:none;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--bark);font-size:20px;flex-shrink:0;transition:opacity .15s;}
 .app-header .back-btn:active{opacity:.5;}
+.app-header .back-btn.hidden{display:none;}
+.more-list{padding:18px;display:flex;flex-direction:column;gap:10px;}
+.more-item{display:flex;align-items:center;gap:14px;background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:16px;cursor:pointer;}
+.more-item:active{background:var(--paper);}
+.more-icon{font-size:24px;}
+.more-text{flex:1;display:flex;flex-direction:column;}
+.more-text b{font-size:15px;color:var(--vine);font-weight:700;}
+.more-text small{font-size:12px;color:var(--text-muted);margin-top:2px;}
+.more-go{font-size:22px;color:var(--text-muted);}
 .app-header h1{font-family:'Shippori Mincho',serif;font-size:19px;font-weight:600;flex:1;color:var(--vine);letter-spacing:.08em;}
 .header-mark{font-size:11px;color:var(--text-muted);letter-spacing:.15em;}
 .screen{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
 .screen.hidden{display:none;}
 .bottom-nav{height:var(--nav-h);background:var(--cream);border-top:1px solid var(--line);display:flex;flex-shrink:0;padding-bottom:env(safe-area-inset-bottom,0);}
-.nav-item{flex:1;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--text-muted);font-family:inherit;font-size:8.5px;font-weight:500;transition:color .2s;position:relative;letter-spacing:0;padding:0 1px;}
+.nav-item{flex:1;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--text-muted);font-family:inherit;font-size:11.5px;font-weight:500;transition:color .2s;position:relative;letter-spacing:0;padding:0 1px;}
 .nav-item.active{color:var(--vine);}
-.nav-icon{font-size:16px;line-height:1;opacity:.85;}
+.nav-icon{font-size:20px;line-height:1;opacity:.85;}
 .nav-item.active .nav-icon{opacity:1;}
 .nav-item.active::after{content:'';position:absolute;bottom:8px;width:4px;height:4px;background:var(--dusk);border-radius:50%;}
 .fab{position:absolute;right:20px;bottom:calc(var(--nav-h) + 18px);width:54px;height:54px;border-radius:50%;background:var(--vine);color:var(--cream);border:none;font-size:24px;cursor:pointer;box-shadow:0 4px 20px rgba(74,59,42,.25);display:flex;align-items:center;justify-content:center;transition:transform .15s;z-index:20;font-weight:300;}
@@ -88,6 +97,111 @@ html,body{height:100%;background:var(--paper);font-family:'Zen Kaku Gothic New',
 .section-title .dot{width:5px;height:5px;background:var(--dusk);border-radius:50%;display:inline-block;}
 .section-link{font-size:11px;color:var(--bark);cursor:pointer;letter-spacing:.08em;}
 .section-link:active{opacity:.5;}
+/* ── ホーム（今日／すぐ記入／進捗／履歴） ── */
+.home-today{background:var(--cream);border-bottom:1px solid var(--line);padding:14px 18px 12px;}
+.home-today-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px;}
+.home-date{font-family:'Shippori Mincho',serif;font-size:17px;font-weight:600;color:var(--vine);letter-spacing:.04em;}
+.home-sub{font-size:11px;color:var(--text-muted);text-align:right;}
+.home-today-row{display:flex;gap:10px;align-items:stretch;}
+.home-wx{min-width:74px;text-align:center;padding:6px 4px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);cursor:pointer;}
+.home-wx-emoji{font-size:28px;line-height:1.1;}
+.home-wx-temp{font-size:12px;color:var(--bark);margin-top:2px;white-space:nowrap;}
+.home-wx-rain{font-size:10px;color:var(--sea);font-weight:700;}
+#dash-next{flex:1;min-width:0;}
+.home-next{height:100%;background:var(--vine);color:var(--cream);border-radius:var(--radius);padding:10px 12px;cursor:pointer;}
+.home-next:active{opacity:.85;}
+.home-next-lbl{font-size:10px;letter-spacing:.15em;opacity:.75;}
+.home-next-main{font-family:'Shippori Mincho',serif;font-size:16px;font-weight:600;letter-spacing:.03em;line-height:1.4;margin-top:1px;}
+.home-next-sub{font-size:11px;opacity:.85;margin-top:3px;line-height:1.5;}
+.home-next.quiet{background:var(--paper);color:var(--bark);border:1px solid var(--line);}
+.home-week{display:flex;gap:4px;margin-top:8px;}
+.home-week .dash-week-day{padding:4px 2px;}
+.home-sec{padding-top:16px;padding-bottom:4px;}
+.home-label{font-family:'Shippori Mincho',serif;font-size:14px;font-weight:600;color:var(--vine);letter-spacing:.08em;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;}
+.quick-wrap{display:flex;flex-wrap:wrap;gap:8px;}
+.quick-last{width:100%;display:flex;align-items:center;gap:10px;padding:11px 14px;border:1.5px solid var(--dusk);background:var(--cream);border-radius:var(--radius);font-family:inherit;color:var(--vine);cursor:pointer;text-align:left;}
+.quick-last:active{transform:scale(.99);}
+.quick-last-icon{font-size:18px;}
+.quick-last-main{font-size:14px;font-weight:700;}
+.quick-last-sub{font-size:11px;color:var(--text-muted);}
+.quick-chip{flex:1 0 calc(25% - 8px);min-width:68px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border:1px solid var(--line);background:var(--cream);border-radius:var(--radius);font-family:inherit;font-size:12px;color:var(--bark);cursor:pointer;}
+.quick-chip:active{background:var(--paper);}
+.quick-chip-icon{font-size:20px;line-height:1.1;}
+.quick-import{width:100%;margin-top:8px;display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px dashed var(--bark);background:none;border-radius:var(--radius);font-family:inherit;font-size:13px;font-weight:700;color:var(--bark);cursor:pointer;text-align:left;}
+.quick-import span{font-size:11px;font-weight:400;color:var(--text-muted);}
+.quick-import:active{background:var(--cream);}
+.pg-wrap{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:10px 10px 8px;overflow-x:auto;}
+.pg-table{border-collapse:separate;border-spacing:3px;width:100%;}
+.pg-table th{font-size:11px;font-weight:500;color:var(--text-muted);text-align:center;padding:0 0 2px;}
+.pg-table th.pg-head-work{cursor:pointer;}
+.pg-field{font-size:10px;color:var(--dusk);font-weight:700;letter-spacing:.1em;text-align:left!important;padding:6px 0 0 2px!important;}
+.pg-plot{font-size:12px;color:var(--bark);white-space:nowrap;padding-right:4px;max-width:96px;overflow:hidden;text-overflow:ellipsis;}
+.pg-cell{height:28px;min-width:46px;border-radius:4px;text-align:center;font-size:11px;font-weight:700;cursor:pointer;}
+.pg-r0{background:#EEEAE2;color:#B5AA98;font-weight:400;}
+.pg-r1{background:#DDE4D3;color:#3E4A30;}
+.pg-r2{background:#A8B894;color:#2E3824;}
+.pg-r3{background:#5C6B4A;color:#F4F0E8;}
+.pg-r4{background:#3E4A30;color:#F4F0E8;}
+.pg-cell.pg-next{outline:2px solid var(--dusk);outline-offset:-2px;}
+.pg-cell.pg-late{outline:2px solid #B03A3A;outline-offset:-2px;}
+.pe-newv{display:flex;gap:8px;margin-top:10px;}
+.pe-newv .form-input{flex:1;min-width:0;}
+.pe-newv-btn{flex-shrink:0;padding:0 14px;min-height:42px;border:1px solid var(--leaf);border-radius:var(--radius-sm);background:var(--cream);color:var(--leaf);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;}
+.wf-another.pe-del{border-color:#B03A3A;color:#B03A3A;margin-top:4px;}
+.fd-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+.fd-btn{padding:8px 14px;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--bark);font-family:inherit;font-size:12.5px;cursor:pointer;}
+.fd-btn.main{background:var(--vine);border-color:var(--vine);color:var(--cream);font-weight:700;}
+.plot-edit-hint{font-size:12px;color:var(--bark);margin-top:10px;text-align:right;}
+.vm-row{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line-soft);}
+.vm-row .plot-chip{flex-shrink:0;}
+.vm-use{font-size:11.5px;color:var(--text-muted);flex:1;}
+.vm-del{border:none;background:none;color:#B03A3A;font-size:12px;cursor:pointer;font-family:inherit;padding:4px 6px;}
+.vm-sec{font-size:11px;font-weight:700;color:var(--bark);letter-spacing:.1em;margin:14px 0 2px;}
+.set-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.set-cell{display:flex;flex-direction:column;gap:4px;background:var(--cream);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px;font-size:12px;color:var(--bark);}
+.set-in{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--text-muted);}
+.set-in input{width:100%;min-width:0;padding:7px 8px;border:1px solid var(--line);border-radius:var(--radius-sm);font-family:inherit;font-size:15px;color:var(--vine);background:var(--paper);}
+.set-table{width:100%;border-collapse:separate;border-spacing:0 6px;}
+.set-table th{font-size:11px;font-weight:500;color:var(--text-muted);text-align:left;padding-left:4px;}
+.set-table td{padding:0 4px;}
+.set-vname{font-size:13px;color:var(--vine);font-weight:700;width:42%;}
+.pg-cell{height:34px;line-height:1.15;}
+.pg-ago{display:block;font-size:9.5px;font-weight:400;opacity:.8;}
+.pg-cell.pg-late .pg-ago{color:#B03A3A;font-weight:700;opacity:1;}
+.pg-r3 .pg-ago,.pg-r4 .pg-ago{color:#F4F0E8;}
+.pg-cell.pg-r3.pg-late .pg-ago,.pg-cell.pg-r4.pg-late .pg-ago{color:#FFD2D2;}
+.pg-totals{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+.pg-total{font-size:11px;padding:3px 9px;border-radius:12px;background:var(--paper);border:1px solid var(--line);color:var(--bark);}
+.pg-total.late{border-color:#B03A3A;color:#B03A3A;font-weight:700;background:#FBEDED;}
+.pg-field-box{border:1px solid var(--line);border-radius:var(--radius-sm);margin-bottom:6px;background:var(--paper);}
+.pg-field-box.has-late{border-color:#D9A0A0;}
+.pg-field-box>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;}
+.pg-field-box>summary::-webkit-details-marker{display:none;}
+.pg-field-box>summary::after{content:'▾';color:var(--text-muted);font-size:12px;}
+.pg-field-box[open]>summary::after{content:'▴';}
+.pg-field-box[open]>summary{border-bottom:1px solid var(--line-soft);}
+.pg-field-box .pg-table{padding:4px 6px 6px;}
+.pg-field-name{font-family:'Shippori Mincho',serif;font-size:15px;font-weight:600;color:var(--vine);}
+.pg-field-count{font-size:11px;color:var(--text-muted);}
+.pg-tag{margin-left:auto;font-size:11px;padding:3px 9px;border-radius:12px;white-space:nowrap;}
+.pg-tag.late{background:#B03A3A;color:#fff;font-weight:700;}
+.pg-tag.ok{background:#E3EADB;color:#3E4A30;}
+.pg-legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:10px;color:var(--text-muted);margin-top:8px;}
+.pg-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:3px;}
+.hist-list{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:2px 14px;}
+.hist-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-soft);cursor:pointer;}
+.hist-row:last-child{border-bottom:none;}
+.hist-date{font-size:12px;color:var(--bark);font-weight:700;min-width:58px;}
+.hist-date.today{color:var(--wine);}
+.hist-items{flex:1;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--vine);}
+.hist-none{font-size:12px;color:var(--text-muted);}
+.home-more details{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:8px;}
+.home-more summary{list-style:none;display:flex;align-items:center;gap:8px;padding:11px 14px;font-size:13px;color:var(--vine);cursor:pointer;}
+.home-more summary::-webkit-details-marker{display:none;}
+.home-more summary::after{content:'▾';margin-left:auto;color:var(--text-muted);font-size:12px;}
+.home-more details[open] summary::after{content:'▴';}
+.home-more .more-body{padding:0 14px 10px;}
+.home-more .warn{color:var(--wine);font-weight:700;}
 .data-mgmt{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:18px;}
 .data-mgmt-title{font-family:'Shippori Mincho',serif;font-size:15px;font-weight:600;color:var(--vine);letter-spacing:.08em;margin-bottom:8px;}
 .data-mgmt-note{font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:14px;letter-spacing:.02em;}
@@ -298,6 +412,16 @@ html,body{height:100%;background:var(--paper);font-family:'Zen Kaku Gothic New',
 .imp-plot-chips{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0;}
 .imp-plot-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:4px 8px;border-radius:12px;background:var(--paper);border:1px solid var(--line);color:var(--vine);}
 .imp-plot-chip.unknown{border-color:var(--dusk);border-style:dashed;color:var(--dusk);}
+.imp-plot-chip.dup{color:var(--text-muted);background:none;text-decoration:line-through;border-style:dotted;}
+.imp-paste-btn{width:100%;padding:16px;border:none;border-radius:var(--radius);background:var(--vine);color:var(--cream);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;letter-spacing:.04em;}
+.imp-paste-btn:active{opacity:.85;}
+.imp-summary{display:flex;align-items:center;gap:12px;background:var(--cream);border:1.5px solid var(--dusk);border-radius:var(--radius);padding:12px 14px;margin-bottom:10px;}
+.imp-summary-text{flex:1;font-size:14px;color:var(--vine);line-height:1.5;}
+.imp-summary-text span{font-size:12px;color:var(--text-muted);}
+.imp-summary-btn{width:auto;margin:0;padding:12px 18px;font-size:15px;}
+.imp-others{margin-top:8px;border:1px dashed var(--line);border-radius:var(--radius-sm);padding:6px 10px;font-size:12px;color:var(--bark);}
+.imp-others summary{cursor:pointer;color:var(--text-muted);}
+.imp-others>div{margin-top:6px;display:flex;flex-direction:column;gap:3px;}
 .imp-plot-chip-del{width:15px;height:15px;border-radius:50%;background:var(--line);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:10px;cursor:pointer;}
 .imp-plot-chip.unknown .imp-plot-chip-del{background:var(--dusk);}
 .work-plot-tags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px;}
@@ -357,6 +481,51 @@ html,body{height:100%;background:var(--paper);font-family:'Zen Kaku Gothic New',
 .work-item-tap{cursor:pointer;transition:background .12s;margin:0 -18px;padding-left:18px;padding-right:18px;}
 .work-item-tap:active{background:var(--paper);}
 .work-edit-hint{font-size:20px;color:var(--line);align-self:center;flex-shrink:0;}
+.wx-note{font-size:13px;color:var(--vine);background:var(--cream);border:1px solid var(--line);border-radius:var(--radius-sm);padding:9px 12px;line-height:1.6;}
+.wx-hours{display:flex;overflow-x:auto;gap:2px;margin-top:8px;padding-bottom:6px;-webkit-overflow-scrolling:touch;}
+.wx-hour{flex:0 0 46px;text-align:center;background:var(--cream);border-radius:var(--radius-sm);padding:6px 0;}
+.wx-hour.now{background:var(--vine);color:var(--cream);}
+.wx-hour.now .wx-h-temp,.wx-hour.now .wx-h-time{color:var(--cream);}
+.wx-hour.newday{border-left:2px solid var(--dusk);}
+.wx-h-time{font-size:11px;color:var(--text-muted);}
+.wx-h-emoji{font-size:18px;line-height:1.3;}
+.wx-h-temp{font-size:13px;font-weight:700;color:var(--bark);}
+.wx-h-bar{height:34px;margin:4px 12px 0;display:flex;align-items:flex-end;background:rgba(91,122,134,.08);border-radius:2px;}
+.wx-h-bar div{width:100%;background:var(--sea);border-radius:2px;}
+.wx-h-rain{font-size:10px;color:var(--sea);font-weight:700;min-height:14px;}
+.wx-h-prob{font-size:10px;color:var(--text-muted);min-height:14px;}
+.wx-hour.now .wx-h-prob,.wx-hour.now .wx-h-rain{color:var(--cream);}
+.wx-h-wind{font-size:10px;color:var(--text-muted);}
+.wx-h-wind.strong{color:var(--wine);font-weight:700;}
+.wx-h-legend{font-size:10px;color:var(--text-muted);}
+.wx-radar-wrap{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:8px;}
+.home-wx-detail{margin-top:10px;}
+.home-wx-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--bark);letter-spacing:.06em;margin:10px 0 6px;}
+.home-wx-sub small{font-weight:400;color:var(--text-muted);margin-left:6px;letter-spacing:0;}
+.wx-field-chips{gap:4px;}
+.wx-field-chips .plot-multi-chip{font-size:11px;padding:3px 10px;}
+.home-wx-detail .wx-hours{margin-top:6px;}
+.wx-jma-mini{margin-left:auto;font-size:11px;color:var(--sea);text-decoration:none;}
+#wx-radar-map{height:230px;border-radius:var(--radius-sm);background:#E8E1D3;position:relative;z-index:0;isolation:isolate;}
+.wx-radar-ctrl{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--vine);font-weight:700;}
+.wx-radar-ctrl{align-items:flex-start;}.wx-radar-ctrl>#wx-radar-time{margin-top:6px;}.wx-radar-track{flex:1;min-width:0;display:flex;flex-direction:column;}.wx-radar-track input{width:100%;margin:8px 0 0;}.wx-radar-ticks{position:relative;height:30px;margin:0 9px;}.wx-tick{position:absolute;top:0;width:1px;height:5px;background:var(--line);}.wx-tick-lbl{position:absolute;top:6px;transform:translateX(-50%);font-size:11px;font-weight:400;color:var(--bark);padding:3px 4px;border-radius:4px;cursor:pointer;white-space:nowrap;}.wx-tick-lbl.on{background:var(--vine);color:var(--cream);font-weight:700;}.wx-tick-lbl:active{background:var(--line);}
+.wx-radar-legend{display:flex;align-items:center;gap:3px;font-size:10px;color:var(--text-muted);margin-top:6px;flex-wrap:wrap;}.wx-radar-legend i{display:inline-block;width:14px;height:10px;border:1px solid var(--line);}.wx-radar-legend span{margin-right:4px;}.wx-radar-btn{width:36px;height:32px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--paper);color:var(--vine);cursor:pointer;font-size:13px;}
+.wx-jma{display:block;text-align:center;font-size:13px;color:var(--sea);padding:10px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--cream);text-decoration:none;}
+.wf-date-row{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-bottom:-4px;}
+.wf-date-lbl{font-size:12px;color:var(--text-muted);}
+.wf-date{width:auto;padding:6px 10px;font-size:14px;}
+.wf-step{display:flex;align-items:center;gap:8px;font-family:'Shippori Mincho',serif;font-size:15px;font-weight:600;color:var(--vine);letter-spacing:.06em;margin:6px 0 -6px;}
+.wf-num{width:22px;height:22px;border-radius:50%;background:var(--vine);color:var(--cream);font-size:12px;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;}
+.wf-step-hint{font-family:'Zen Kaku Gothic New',sans-serif;font-size:11px;color:var(--text-muted);font-weight:400;letter-spacing:0;}
+#modal-work .plot-multi-chip{font-size:14px;padding:9px 15px;}
+#modal-work .plot-multi-chip.all{border-style:dashed;}
+#modal-work .plot-multi-chip.all.active{border-style:solid;}
+.wf-save{margin-top:6px;font-size:15px;line-height:1.4;}
+.wf-another{width:100%;padding:11px;border:1px dashed var(--bark);border-radius:var(--radius-sm);background:none;color:var(--bark);font-family:inherit;font-size:13px;cursor:pointer;margin-top:-6px;}
+.wf-another:active{background:var(--paper);}
+.wf-more>summary{font-size:12px;}
+#modal-work .work-type-grid{grid-template-columns:repeat(4,1fr);}
+#modal-work .wt-chip{padding:9px 2px;}
 .add-block{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:18px;}
 .add-block-title{font-size:11px;font-weight:700;color:var(--bark);letter-spacing:.12em;margin:-2px 0 -6px;}
 .opt-details{border:1px solid var(--line-soft);border-radius:var(--radius);background:var(--paper);}
@@ -581,26 +750,52 @@ html,body{height:100%;background:var(--paper);font-family:'Zen Kaku Gothic New',
   <header class="app-header" id="app-header">
     <button class="back-btn hidden" id="back-btn" onclick="goBack()">←</button>
     <h1 id="header-title">Vigne</h1>
-    <span class="header-mark" id="header-mark">余川・磯辺・十二町</span>
+    <span class="header-mark" id="header-mark">余川・十二町・磯辺</span>
   </header>
 
   <div class="screen" id="screen-dashboard">
-    <div class="hero">
-      <div class="hero-eyebrow">Vineyard Journal</div>
-      <div class="hero-date" id="hero-date"></div>
-      <div class="hero-title">今日の畑</div>
-      <div class="hero-subtitle" id="hero-subtitle">読み込み中…</div>
+    <!-- ① 今日：天気＋次にやること -->
+    <div class="home-today">
+      <div class="home-today-head"><span class="home-date" id="hero-date"></span><span class="home-sub" id="hero-subtitle">読み込み中…</span></div>
+      <div class="home-today-row">
+        <div id="dash-weather"></div>
+        <div id="dash-next"></div>
+      </div>
+      <!-- 今日の天気の移り変わり（1時間ごと）と雨雲レーダー -->
+      <div class="home-wx-detail">
+        <div class="home-wx-sub"><span>1時間ごとの予報</span><span class="plot-multi-wrap wx-field-chips" id="wx-field-chips"></span></div>
+        <div id="wx-hourly"></div>
+        <div class="home-wx-sub"><span>雨雲レーダー<small>いま〜約15時間先（気象庁）</small></span></div>
+        <div class="wx-radar-wrap">
+          <div id="wx-radar-map"></div>
+          <div class="wx-radar-ctrl">
+            <button class="wx-radar-btn" id="wx-radar-play" onclick="wxRadarPlay()">▶</button>
+            <div class="wx-radar-track"><input type="range" id="wx-radar-slider" min="0" max="0" value="0" step="1" oninput="wxRadarSeek(this.value)"><div class="wx-radar-ticks" id="wx-radar-ticks"></div></div>
+            <span id="wx-radar-time">—</span>
+          </div>
+          <div class="wx-radar-legend"><span>mm/h</span><i style="background:#F2F2FF"></i>1<i style="background:#A0D2FF"></i>5<i style="background:#218CFF"></i>10<i style="background:#0041FF"></i>20<i style="background:#FAF500"></i>30<i style="background:#FF9900"></i>50<i style="background:#FF2800"></i>80<i style="background:#B40068"></i><a class="wx-jma-mini" id="wx-jma-link" href="https://www.jma.go.jp/bosai/nowc/" target="_blank" rel="noopener">気象庁で大きく見る ›</a></div>
+          <div class="form-hint" id="wx-radar-msg"></div>
+        </div>
+      </div>
+      <div id="dash-weather-week"></div>
     </div>
-    <div id="dash-weather"></div>
-    <div id="dash-nextspray"></div>
-    <div id="dash-climate"></div>
-    <div class="section">
-      <div class="section-header"><span class="section-title"><span class="dot"></span>作業の巡目</span><span class="section-link" onclick="switchTab('trellis')">すべて見る →</span></div>
-      <div class="card"><div style="padding:16px 18px" id="dash-trellis-list"><div class="loading-dots"><span></span><span></span><span></span></div></div></div>
+    <!-- ② すぐ記入は右下の＋から開く（ホームには置かない） -->
+    <!-- ③ 進捗：区画 × 作業 -->
+    <div class="section home-sec">
+      <div class="home-label">進捗<span class="section-link" onclick="switchTab('trellis')">くわしく →</span></div>
+      <div id="dash-progress"><div class="loading-dots"><span></span><span></span><span></span></div></div>
     </div>
-    <div id="dash-stage"></div>
-    <div id="dash-lastyear"></div>
-    <div id="dash-pest"></div>
+    <!-- ④ 最近の履歴（7日） -->
+    <div class="section home-sec">
+      <div class="home-label">最近の履歴（7日）<span class="section-link" onclick="switchTab('work')">すべて →</span></div>
+      <div id="dash-history"></div>
+    </div>
+    <!-- 下段：気がかり・去年の今ごろ・今月の天気 -->
+    <div class="section home-sec home-more">
+      <div id="dash-pest"></div>
+      <div id="dash-lastyear"></div>
+      <div id="dash-climate"></div>
+    </div>
     <div style="height:80px"></div>
   </div>
 
@@ -611,16 +806,24 @@ html,body{height:100%;background:var(--paper);font-family:'Zen Kaku Gothic New',
   <div class="screen hidden" id="screen-harvest"><div id="harvest-content"><div class="loading-dots"><span></span><span></span><span></span></div></div><div style="height:80px"></div></div>
   <div class="screen hidden" id="screen-compare"><div id="compare-content"><div class="loading-dots"><span></span><span></span><span></span></div></div><div style="height:80px"></div></div>
   <div class="screen hidden" id="screen-spray"><div id="spray-content"><div class="loading-dots"><span></span><span></span><span></span></div></div><div style="height:80px"></div></div>
-  <div class="screen hidden" id="screen-spray"><div id="spray-content"><div class="loading-dots"><span></span><span></span><span></span></div></div><div style="height:80px"></div></div>
+
+  <div class="screen hidden" id="screen-more">
+    <div class="more-list">
+      <div class="more-item" onclick="switchTab('fields')"><span class="more-icon">🌿</span><span class="more-text"><b>圃場</b><small>圃場・区画の登録、バックアップ</small></span><span class="more-go">›</span></div>
+      <div class="more-item" onclick="switchTab('harvest')"><span class="more-icon">🍇</span><span class="more-text"><b>収穫</b><small>収穫量・糖度の記録と分析</small></span><span class="more-go">›</span></div>
+      <div class="more-item" onclick="switchTab('compare')"><span class="more-icon">📊</span><span class="more-text"><b>去年とくらべる</b><small>作業の時期・天気を年ごとに</small></span><span class="more-go">›</span></div>
+      <div class="more-item" onclick="openImport()"><span class="more-icon">📋</span><span class="more-text"><b>日報から取り込む</b><small>日報の文章からまとめて記録</small></span><span class="more-go">›</span></div>
+      <div class="more-item" onclick="openSettings()"><span class="more-icon">⚙️</span><span class="more-text"><b>詳細設定</b><small>遅れの基準日数（作業ごと・品種ごと）</small></span><span class="more-go">›</span></div>
+    </div>
+    <div style="height:80px"></div>
+  </div>
 
   <nav class="bottom-nav" id="bottom-nav">
     <button class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')"><span class="nav-icon">🏠</span>ホーム</button>
-    <button class="nav-item" data-tab="fields" onclick="switchTab('fields')"><span class="nav-icon">🌿</span>圃場</button>
     <button class="nav-item" data-tab="work" onclick="switchTab('work')"><span class="nav-icon">✎</span>作業</button>
-    <button class="nav-item" data-tab="compare" onclick="switchTab('compare')"><span class="nav-icon">📊</span>くらべる</button>
-    <button class="nav-item" data-tab="spray" onclick="switchTab('spray')"><span class="nav-icon">💧</span>防除暦</button>
     <button class="nav-item" data-tab="trellis" onclick="switchTab('trellis')"><span class="nav-icon">📈</span>進捗</button>
-    <button class="nav-item" data-tab="harvest" onclick="switchTab('harvest')"><span class="nav-icon">🍇</span>収穫</button>
+    <button class="nav-item" data-tab="spray" onclick="switchTab('spray')"><span class="nav-icon">💧</span>防除暦</button>
+    <button class="nav-item" data-tab="more" onclick="switchTab('more')"><span class="nav-icon">☰</span>その他</button>
   </nav>
   <button class="fab" id="fab-btn" onclick="onFabClick()">＋</button>
 </div>
@@ -630,96 +833,103 @@ html,body{height:100%;background:var(--paper);font-family:'Zen Kaku Gothic New',
     <div class="modal-handle"></div>
     <div class="modal-title" id="modal-work-title">作業を記す</div>
     <div class="form-body">
-      <div class="import-link" onclick="closeModal('modal-work');openImport()">📋 日報からまとめて取り込む</div>
-      <div class="tpl-section">
-        <div class="tpl-head"><span class="tpl-title">よく使う組み合わせ</span><button class="tpl-save-btn" onclick="saveAsTemplate()">⊕ テンプレ保存</button></div>
-        <div class="tpl-chips" id="work-template-chips"></div>
-      </div>
-      <div class="form-group"><label class="form-label">作業日</label><input class="form-input" type="date" id="work-date"></div>
-      <button type="button" class="lastlike-btn" onclick="applyLastLikeWork()">⚡ 前回と同じ（天気・ステージ・気がかり）</button>
+      <div class="wf-date-row"><label class="wf-date-lbl" for="work-date">作業日</label><input class="form-input wf-date" type="date" id="work-date"></div>
 
-      <div class="add-block">
-        <div class="add-block-title">作業を1つずつ足す</div>
-        <div class="form-group"><label class="form-label">圃場</label><select class="form-select" id="work-field" onchange="onWorkFieldChange()"><option value="">選択</option></select></div>
-        <div class="form-group" id="work-plot-group" style="display:none">
-          <label class="form-label">区画（えらばなければ圃場ぜんぶ・複数可）</label>
-          <div class="plot-multi-wrap" id="work-plot-multi"></div>
-          <div class="form-hint" id="work-plot-hint">区画をえらばないと、圃場ぜんぶへの作業になります。</div>
+      <div class="wf-step"><span class="wf-num">1</span>作業</div>
+      <div class="work-type-grid" id="work-type-grid"></div>
+      <div id="work-spray-fields" style="display:none">
+        <div class="form-group"><label class="form-label">薬剤名</label><input class="form-input" type="text" id="work-spray-agent" placeholder="例：ボルドー液、ダントツ"><div class="wx-quick-words" id="work-spray-agent-quick"></div></div>
+        <div class="form-group"><label class="form-label">対象（病気・害虫）</label><input class="form-input" type="text" id="work-spray-target" placeholder="例：べと病、カメムシ"><div class="pest-quick" id="work-spray-target-quick"></div></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">希釈倍率</label><input class="form-input" type="text" id="work-spray-dilution" placeholder="例：600倍"></div>
+          <div class="form-group"><label class="form-label">散布量(L)</label><input class="form-input" type="number" id="work-spray-amount" placeholder="—" step="1"></div>
         </div>
-        <div class="form-group" id="work-variety-group" style="display:none">
-          <label class="form-label">品種（区画が1つのときに選べます・任意）</label>
-          <div class="variety-pick-wrap" id="work-variety-pick"></div>
-          <div class="form-hint">選ばなければ区画ぜんぶが対象になります。</div>
-        </div>
-        <div class="form-group"><label class="form-label">作業の種類</label><div class="work-type-grid" id="work-type-grid"></div></div>
-        <div id="work-spray-fields" style="display:none">
-          <div class="form-group"><label class="form-label">薬剤名</label><input class="form-input" type="text" id="work-spray-agent" placeholder="例：ボルドー液、ダントツ"><div class="wx-quick-words" id="work-spray-agent-quick"></div></div>
-          <div class="form-group"><label class="form-label">対象（病気・害虫）</label><input class="form-input" type="text" id="work-spray-target" placeholder="例：べと病、カメムシ"><div class="pest-quick" id="work-spray-target-quick"></div></div>
-          <div class="form-row">
-            <div class="form-group"><label class="form-label">希釈倍率</label><input class="form-input" type="text" id="work-spray-dilution" placeholder="例：600倍"></div>
-            <div class="form-group"><label class="form-label">散布量(L)</label><input class="form-input" type="number" id="work-spray-amount" placeholder="—" step="1"></div>
-          </div>
-        </div>
-        <details class="opt-details" id="work-stage-group">
-          <summary>🌱 生育ステージ（任意）</summary>
-          <div class="opt-body">
-            <select class="form-select" id="work-stage" onchange="renderStageInfo('work-stage','work-stage-info')"><option value="">記録しない</option></select>
-            <div id="work-stage-info"></div>
-          </div>
-        </details>
-        <details class="opt-details">
-          <summary>🐛 気づいた病気・害虫（任意）</summary>
-          <div class="opt-body">
-            <input class="form-input" type="text" id="work-pest" placeholder="例：べと病、カメムシ、晩腐病">
-            <div class="pest-quick" id="work-pest-quick"></div>
-            <div class="form-hint">書いておくと、防除暦の「発生メモ」と「気がかり」に残ります。</div>
-          </div>
-        </details>
-        <button class="add-to-list-btn" onclick="addWorkToList()">＋ この作業をリストに足す</button>
+      </div>
+
+      <div class="wf-step"><span class="wf-num">2</span>圃場</div>
+      <select class="form-select" id="work-field" onchange="onWorkFieldChange()" style="display:none"><option value="">選択</option></select>
+      <div class="plot-multi-wrap wf-field-chips" id="work-field-chips"></div>
+
+      <div id="work-plot-group" style="display:none;flex-direction:column;gap:14px">
+        <div class="wf-step"><span class="wf-num">3</span>区画<span class="wf-step-hint">複数えらべます</span></div>
+        <div class="plot-multi-wrap" id="work-plot-multi"></div>
+        <div class="form-hint" id="work-plot-hint">「ぜんぶ」のままなら、圃場ぜんぶへの作業になります。</div>
+      </div>
+      <div class="form-group" id="work-variety-group" style="display:none">
+        <label class="form-label">品種（任意）</label>
+        <div class="variety-pick-wrap" id="work-variety-pick"></div>
       </div>
 
       <div class="form-group" id="work-list-group" style="display:none">
-        <label class="form-label">きょう記録する作業</label>
+        <label class="form-label">いっしょに記録する作業</label>
         <div id="work-staged-list"></div>
       </div>
 
-      <details class="opt-details">
-        <summary>☀️ その日の天気（任意・全部に共通）</summary>
+      <button class="save-btn wf-save" onclick="saveWork()" id="work-save-btn">記録する</button>
+      <button type="button" class="wf-another" onclick="addAnotherWork()">＋ 別の作業もいっしょに記録する</button>
+
+      <details class="opt-details wf-more">
+        <summary>くわしく（天気・ステージ・気がかり・メモ・写真）</summary>
         <div class="opt-body">
-          <input class="form-input" type="text" id="wx-text" placeholder="例：晴れ、曇りのち雨、晴れ時々曇り">
-          <div class="wx-quick-words" id="wx-quick-words"></div>
-          <div class="wx-temp-row">
-            <div class="wx-temp-field">
-              <span class="wx-temp-cap">最高</span>
-              <input class="wx-temp-input" type="number" id="wx-tmax" inputmode="numeric" placeholder="—">
-              <span class="wx-temp-unit">℃</span>
+          <button type="button" class="lastlike-btn" onclick="applyLastLikeWork()">⚡ 天気・ステージ・気がかりを前回と同じに</button>
+          <details class="opt-details" id="work-stage-group">
+            <summary>🌱 生育ステージ</summary>
+            <div class="opt-body">
+              <select class="form-select" id="work-stage" onchange="renderStageInfo('work-stage','work-stage-info')"><option value="">記録しない</option></select>
+              <div id="work-stage-info"></div>
             </div>
-            <div class="wx-temp-field">
-              <span class="wx-temp-cap">最低</span>
-              <input class="wx-temp-input" type="number" id="wx-tmin" inputmode="numeric" placeholder="—">
-              <span class="wx-temp-unit">℃</span>
+          </details>
+          <details class="opt-details">
+            <summary>🐛 気づいた病気・害虫</summary>
+            <div class="opt-body">
+              <input class="form-input" type="text" id="work-pest" placeholder="例：べと病、カメムシ、晩腐病">
+              <div class="pest-quick" id="work-pest-quick"></div>
+              <div class="form-hint">書いておくと、防除暦の「発生メモ」とホームの「気がかり」に残ります。</div>
             </div>
+          </details>
+          <details class="opt-details">
+            <summary>☀️ その日の天気</summary>
+            <div class="opt-body">
+              <input class="form-input" type="text" id="wx-text" placeholder="例：晴れ、曇りのち雨、晴れ時々曇り">
+              <div class="wx-quick-words" id="wx-quick-words"></div>
+              <div class="wx-temp-row">
+                <div class="wx-temp-field">
+                  <span class="wx-temp-cap">最高</span>
+                  <input class="wx-temp-input" type="number" id="wx-tmax" inputmode="numeric" placeholder="—">
+                  <span class="wx-temp-unit">℃</span>
+                </div>
+                <div class="wx-temp-field">
+                  <span class="wx-temp-cap">最低</span>
+                  <input class="wx-temp-input" type="number" id="wx-tmin" inputmode="numeric" placeholder="—">
+                  <span class="wx-temp-unit">℃</span>
+                </div>
+              </div>
+              <div class="wx-auto-row">
+                <span class="wx-auto-hint" id="wx-auto-hint">天気をことばで書けます（日報の表現そのままでOK）</span>
+                <span class="wx-auto-btn" id="wx-auto-btn" onclick="tryFetchWorkWeather()">📡 自動でひく</span>
+              </div>
+            </div>
+          </details>
+          <details class="opt-details">
+            <summary>✎ 覚え書き</summary>
+            <div class="opt-body"><textarea class="form-textarea" id="work-comment" placeholder="畑の様子など"></textarea></div>
+          </details>
+          <details class="opt-details">
+            <summary>📷 写真</summary>
+            <div class="opt-body">
+              <div class="photo-add-row">
+                <label class="photo-add-btn">📷 写真をえらぶ<input type="file" accept="image/*" multiple style="display:none" onchange="onWorkPhotoPick(event)"></label>
+              </div>
+              <div class="photo-thumbs" id="work-photo-thumbs"></div>
+            </div>
+          </details>
+          <div class="tpl-section">
+            <div class="tpl-head"><span class="tpl-title">よく使う組み合わせ</span><button class="tpl-save-btn" onclick="saveAsTemplate()">⊕ テンプレ保存</button></div>
+            <div class="tpl-chips" id="work-template-chips"></div>
           </div>
-          <div class="wx-auto-row">
-            <span class="wx-auto-hint" id="wx-auto-hint">天気をことばで書けます（日報の表現そのままでOK）</span>
-            <span class="wx-auto-btn" id="wx-auto-btn" onclick="tryFetchWorkWeather()">📡 自動でひく</span>
-          </div>
+          <div class="import-link" onclick="closeModal('modal-work');openImport()">📋 日報からまとめて取り込む</div>
         </div>
       </details>
-      <details class="opt-details">
-        <summary>✎ 覚え書き（任意・全部に共通）</summary>
-        <div class="opt-body"><textarea class="form-textarea" id="work-comment" placeholder="畑の様子など"></textarea></div>
-      </details>
-      <details class="opt-details">
-        <summary>📷 写真（任意・全部に共通）</summary>
-        <div class="opt-body">
-          <div class="photo-add-row">
-            <label class="photo-add-btn">📷 写真をえらぶ<input type="file" accept="image/*" multiple style="display:none" onchange="onWorkPhotoPick(event)"></label>
-          </div>
-          <div class="photo-thumbs" id="work-photo-thumbs"></div>
-        </div>
-      </details>
-      <button class="save-btn" onclick="saveWork()" id="work-save-btn">記録する</button>
       <div style="height:8px"></div>
     </div>
   </div>
@@ -873,17 +1083,110 @@ html,body{height:100%;background:var(--paper);font-family:'Zen Kaku Gothic New',
   </div>
 </div>
 
+<div class="modal-overlay" id="modal-plot-edit">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="pe-title">区画を直す</div>
+    <div class="form-body">
+      <div class="form-group"><label class="form-label">区画名</label><input class="form-input" type="text" id="pe-name" placeholder="例：A1、B2、アラヤ"></div>
+      <div class="form-group">
+        <label class="form-label">品種（複数えらべます）</label>
+        <div class="variety-pick-wrap" id="pe-variety-pick"></div>
+        <div class="pe-newv"><input class="form-input" type="text" id="pe-newv" placeholder="ない品種を登録（例：ケルナー）" onkeydown="if(event.key==='Enter')addVarietyFromPlot()"><button type="button" class="pe-newv-btn" onclick="addVarietyFromPlot()">＋ 登録</button></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">面積 (a)</label><input class="form-input" type="number" id="pe-area" placeholder="0.0" step="0.1"></div>
+        <div class="form-group"><label class="form-label">植栽本数</label><input class="form-input" type="number" id="pe-trees" placeholder="0"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">樹齢</label><input class="form-input" type="number" id="pe-age" placeholder="0"></div>
+        <div class="form-group"><label class="form-label">台木品種</label><input class="form-input" type="text" id="pe-rootstock" placeholder="例：5BB"></div>
+      </div>
+      <div class="form-group"><label class="form-label">メモ（任意）</label><textarea class="form-input" id="pe-memo" rows="2" placeholder="例：南側は水はけがわるい"></textarea></div>
+      <button class="save-btn" onclick="savePlotEdit()">保存する</button>
+      <button type="button" class="wf-another pe-del" id="pe-del" onclick="deletePlotEdit()">この区画を消す</button>
+      <div style="height:8px"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-field-edit">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">圃場を直す</div>
+    <div class="form-body">
+      <div class="form-group"><label class="form-label">圃場名</label><input class="form-input" type="text" id="fe-name"></div>
+      <div class="form-group">
+        <label class="form-label">場所（天気・雨雲レーダーに使います）</label>
+        <div class="form-row">
+          <input class="form-input" type="number" step="0.0001" id="fe-lat" placeholder="緯度 例：36.6">
+          <input class="form-input" type="number" step="0.0001" id="fe-lng" placeholder="経度 例：138.2">
+        </div>
+        <button type="button" class="pe-newv-btn" style="margin-top:8px;width:100%" onclick="feUseHere()">📍 いまいる場所を入れる（畑で押してください）</button>
+      </div>
+      <div class="form-group"><label class="form-label">メモ（任意）</label><textarea class="form-input" id="fe-memo" rows="2"></textarea></div>
+      <button class="save-btn" onclick="saveFieldEdit()">保存する</button>
+      <div style="height:8px"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-varieties">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">品種の登録</div>
+    <div class="form-body">
+      <div class="form-hint">ここで登録した品種は、区画の品種えらびや作業の記録に出てきます。</div>
+      <div class="pe-newv"><input class="form-input" type="text" id="vm-new" placeholder="新しい品種名（例：ケルナー）" onkeydown="if(event.key==='Enter')addVarietyFromManager()"><button type="button" class="pe-newv-btn" onclick="addVarietyFromManager()">＋ 登録</button></div>
+      <div id="vm-list"></div>
+      <div style="height:8px"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-settings">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">詳細設定</div>
+    <div class="form-body" style="gap:14px">
+      <div class="wf-step" style="margin:0">遅れの基準（前回から何日で赤くするか）</div>
+      <div class="form-hint" style="margin-top:-8px">ホームの進捗で、この日数をこえた区画が赤くなります。</div>
+      <div id="set-base"></div>
+      <div class="wf-step" style="margin:6px 0 0">品種ごとの基準<span class="wf-step-hint">空欄なら上の日数</span></div>
+      <div class="form-hint" style="margin-top:-8px">新梢の伸びが早い品種は短めに。区画に品種がいくつかあるときは、いちばん短い日数で見ます。</div>
+      <div id="set-variety"></div>
+      <button class="save-btn" onclick="saveSettings()">保存する</button>
+      <button type="button" class="wf-another" onclick="resetSettings()">目安の日数に戻す</button>
+      <div style="height:8px"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-quick">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">すぐ記入</div>
+    <div class="form-body" style="gap:10px">
+      <div id="quick-sheet-body"></div>
+      <div id="quick-sheet-extra"></div>
+      <div style="height:8px"></div>
+    </div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="modal-import">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
     <div class="modal-title">日報からとりこむ</div>
     <div class="form-body">
-      <div class="info-note">LINE WORKSの農園日報の本文をコピーして貼り付けてください。<b>何日分まとめて貼ってもOK</b>です。日付ごとに切り分けて、天気・作業を区画ごとに記録します。「A1〜4」のような範囲もばらして取り込みます。</div>
-      <div class="form-group">
-        <label class="form-label">日報の本文</label>
-        <textarea class="form-textarea" id="import-text" style="min-height:160px" placeholder="例：&#10;農園日報&#10;2026.6.5 (金)&#10;晴れ、26〜17℃&#10;・余川A1〜4、B2、B6〜10、C1、C2、あらや、果樹 防除 完了&#10;・B4、B5 誘引 完了"></textarea>
-      </div>
-      <button class="save-btn" onclick="parseImport()" style="background:var(--bark)">読み取る</button>
+      <button class="imp-paste-btn" onclick="pasteImportFromClipboard()">📋 コピーした日報を貼り付ける</button>
+      <div class="form-hint" style="margin-top:-8px">LINE WORKSの日報をコピーしてから押してください。何日分まとめてでもOK。記録ずみの作業は自動でとばします。</div>
+      <details class="opt-details" id="import-text-box">
+        <summary>貼り付けた本文を見る・直す</summary>
+        <div class="opt-body">
+          <textarea class="form-textarea" id="import-text" style="min-height:140px" oninput="debouncedParseImport()" placeholder="ここに直接貼り付けても読み取ります。&#10;例：&#10;農園日報&#10;2026.6.5 (金)&#10;晴れ、26〜17℃&#10;・余川A1〜4、B2、B6〜10、C1、C2、あらや 防除 完了&#10;・B4、B5 誘引 完了"></textarea>
+        </div>
+      </details>
       <div id="import-preview"></div>
     </div>
   </div>
@@ -918,6 +1221,31 @@ const VARIETIES=[
   {name:'未定',                c:'#8A7E6D', bg:'#EFEDE8', bd:'#CFC6B6'},
 ];
 const VMAP=Object.fromEntries(VARIETIES.map(v=>[v.name,v]));
+const BUILTIN_VARIETY_NAMES=VARIETIES.map(v=>v.name);
+// 自分で登録した品種（meta: customVarieties）。「その他」「未定」の前に差しこむ
+const CUSTOM_V_COLORS=[
+  {c:'#6A7A3A',bg:'#EEF0E2',bd:'#B8C48E'},{c:'#7A3F5A',bg:'#F2E7EC',bd:'#C99AAE'},
+  {c:'#3F6A6A',bg:'#E5EFEF',bd:'#94BABA'},{c:'#8A5A2E',bg:'#F3EBE2',bd:'#D2AF8C'},
+  {c:'#4A4F7A',bg:'#E8E9F1',bd:'#A2A6C8'},{c:'#7A6A2E',bg:'#F2EFE2',bd:'#CABD8A'}
+];
+let customVarieties=[];
+function addVarietyToLists(v){
+  if(VMAP[v.name])return;
+  const at=VARIETIES.findIndex(x=>x.name==='その他');
+  VARIETIES.splice(at<0?VARIETIES.length:at,0,v);VMAP[v.name]=v;
+}
+async function loadCustomVarieties(){
+  try{const m=(await dbGetAll('meta')).find(x=>x.id==='customVarieties');customVarieties=(m&&m.list)||[];customVarieties.forEach(addVarietyToLists);}catch(e){}
+}
+async function registerVariety(name){
+  name=(name||'').trim().replace(/\s+/g,' ');
+  if(!name){showToast('品種名を入れてください');return null;}
+  if(VMAP[name]){showToast(`「${name}」はもうあります`);return name;}
+  const col=CUSTOM_V_COLORS[customVarieties.length%CUSTOM_V_COLORS.length];
+  const v={name,...col};customVarieties.push(v);addVarietyToLists(v);
+  await dbPut('meta',{id:'customVarieties',list:customVarieties});
+  showToast(`「${name}」を品種に登録しました`);return name;
+}
 function varietyStyle(name){const v=VMAP[name]||VMAP['その他'];return `background:${v.bg};border-color:${v.bd};color:${v.c}`;}
 
 // 生育ステージ：Modified E-L system（E-L番号つき）。「ワイン葡萄栽培日記」と同じ区分。
@@ -1269,7 +1597,21 @@ function initDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB_NAME,
   if(!d.objectStoreNames.contains('spray')){const sp=d.createObjectStore('spray',{keyPath:'id'});sp.createIndex('spray_date','spray_date',{unique:false});sp.createIndex('iso_year','iso_year',{unique:false});}
   if(!d.objectStoreNames.contains('progress')){d.createObjectStore('progress',{keyPath:'id'});}
 };r.onsuccess=e=>{db=e.target.result;res();};r.onerror=rej;});}
-function dbGetAll(s){return new Promise((res)=>{try{if(!db||!db.objectStoreNames.contains(s)){res([]);return;}const q=db.transaction(s,'readonly').objectStore(s).getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([]);}catch(e){res([]);}});}
+// 圃場の優先順（どの画面の並びもこの順）。ここにない圃場はそのあとに名前順
+const FIELD_ORDER=['余川','十二町','磯辺'];
+let fieldRankById={};
+function fieldRank(name){const i=FIELD_ORDER.indexOf(name);return i<0?FIELD_ORDER.length:i;}
+function sortStore(s,rows){
+  if(s==='fields'){
+    rows.sort((a,b)=>fieldRank(a.name)-fieldRank(b.name)||String(a.name).localeCompare(String(b.name),'ja'));
+    fieldRankById=Object.fromEntries(rows.map((f,i)=>[f.id,i]));
+  }else if(s==='plots'&&Object.keys(fieldRankById).length){
+    // 区画は圃場の順にならべる（同じ圃場の中は登録順のまま）
+    rows=rows.map((p,i)=>({p,i})).sort((a,b)=>((fieldRankById[a.p.field_id]??99)-(fieldRankById[b.p.field_id]??99))||a.i-b.i).map(x=>x.p);
+  }
+  return rows;
+}
+function dbGetAll(s){return new Promise((res)=>{try{if(!db||!db.objectStoreNames.contains(s)){res([]);return;}const q=db.transaction(s,'readonly').objectStore(s).getAll();q.onsuccess=()=>res(sortStore(s,q.result||[]));q.onerror=()=>res([]);}catch(e){res([]);}});}
 
 // ── データのバックアップ（書き出し・読み込み）──
 const BACKUP_STORES=['fields','plots','work_records','trellis','harvest','spray','progress','meta'];
@@ -1418,15 +1760,30 @@ async function seedRealData(){
   }
 }
 
-const TAB_SCREENS={dashboard:'screen-dashboard',fields:'screen-fields',work:'screen-work',compare:'screen-compare',spray:'screen-spray',trellis:'screen-trellis',harvest:'screen-harvest'};
-const TAB_TITLES={dashboard:'Vigne',fields:'圃場',work:'作業の記録',compare:'去年とくらべる',spray:'防除暦',trellis:'作業の進捗',harvest:'収穫'};
-const TAB_FAB={dashboard:false,fields:true,work:true,compare:false,spray:true,trellis:false,harvest:true};
-const TAB_MARK={dashboard:'余川・磯辺・十二町',fields:'Fields',work:'Work',compare:'Compare',spray:'Spray',trellis:'Trellising',harvest:'Harvest'};
+const TAB_SCREENS={more:'screen-more',dashboard:'screen-dashboard',fields:'screen-fields',work:'screen-work',compare:'screen-compare',spray:'screen-spray',trellis:'screen-trellis',harvest:'screen-harvest'};
+const TAB_TITLES={more:'その他',dashboard:'Vigne',fields:'圃場',work:'作業の記録',compare:'去年とくらべる',spray:'防除暦',trellis:'作業の進捗',harvest:'収穫'};
+const TAB_FAB={more:true,dashboard:true,fields:true,work:true,compare:true,spray:true,trellis:true,harvest:true};
+const TAB_MARK={more:'More',dashboard:'余川・十二町・磯辺',fields:'Fields',work:'Work',compare:'Compare',spray:'Spray',trellis:'Trellising',harvest:'Harvest'};
 
-function switchTab(tab){currentTab=tab;screenStack=[];document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));document.getElementById(TAB_SCREENS[tab]).classList.remove('hidden');document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.getElementById('header-title').textContent=TAB_TITLES[tab];document.getElementById('header-mark').textContent=TAB_MARK[tab];document.getElementById('back-btn').classList.add('hidden');document.getElementById('fab-btn').style.display=TAB_FAB[tab]?'flex':'none';renderTab(tab);}
-function pushScreen(id,title){screenStack.push({screenId:TAB_SCREENS[currentTab],title:TAB_TITLES[currentTab],mark:TAB_MARK[currentTab]});document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.getElementById('header-title').textContent=title;document.getElementById('header-mark').textContent='';document.getElementById('back-btn').classList.remove('hidden');document.getElementById('fab-btn').style.display='none';}
+// その他タブの中にある画面（下のメニューでは「その他」を光らせる）
+const NAV_PARENT={fields:'more',compare:'more',harvest:'more'};
+function switchTab(tab){currentTab=tab;screenStack=[];document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));document.getElementById(TAB_SCREENS[tab]).classList.remove('hidden');const navTab=NAV_PARENT[tab]||tab;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.tab===navTab));document.getElementById('header-title').textContent=TAB_TITLES[tab];document.getElementById('header-mark').textContent=TAB_MARK[tab];document.getElementById('back-btn').classList.add('hidden');document.getElementById('fab-btn').style.display=TAB_FAB[tab]?'flex':'none';renderTab(tab);}
+function pushScreen(id,title){screenStack.push({screenId:TAB_SCREENS[currentTab],title:TAB_TITLES[currentTab],mark:TAB_MARK[currentTab]});document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.getElementById('header-title').textContent=title;document.getElementById('header-mark').textContent='';document.getElementById('back-btn').classList.remove('hidden');document.getElementById('fab-btn').style.display='flex';}
 function goBack(){if(!screenStack.length)return;const p=screenStack.pop();document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));document.getElementById(p.screenId).classList.remove('hidden');document.getElementById('header-title').textContent=p.title;document.getElementById('header-mark').textContent=p.mark;if(!screenStack.length){document.getElementById('back-btn').classList.add('hidden');document.getElementById('fab-btn').style.display=TAB_FAB[currentTab]?'flex':'none';}}
-function onFabClick(){if(currentTab==='fields')openModal('modal-field');if(currentTab==='work')openWorkForm(selectedWorkType||'芽かき');if(currentTab==='spray')openSprayForm();if(currentTab==='harvest')openModal('modal-harvest');}
+// 右下の＋（どの画面でも）：「すぐ記入」を開く。圃場・防除暦・収穫の画面では、その画面の追加ボタンも出す
+function onFabClick(){openQuickSheet();}
+async function openQuickSheet(){
+  const [fields,plots,works]=await Promise.all([dbGetAll('fields'),dbGetAll('plots'),dbGetAll('work_records')]);
+  const plotMap=Object.fromEntries(plots.map(p=>[p.id,p])),fieldMap=Object.fromEntries(fields.map(f=>[f.id,f]));
+  renderQuickEntry(works,fieldMap,plotMap,new Date().toISOString().split('T')[0],'quick-sheet-body');
+  const extra={
+    fields:`<button class="quick-import" onclick="closeModal('modal-quick');openModal('modal-field')">🌿 圃場・区画を加える</button>`,
+    spray:`<button class="quick-import" onclick="closeModal('modal-quick');openSprayForm()">💧 防除暦に記録する（薬剤ごと）</button>`,
+    harvest:`<button class="quick-import" onclick="closeModal('modal-quick');openModal('modal-harvest')">🧺 収穫を記録する</button>`
+  }[currentTab]||'';
+  document.getElementById('quick-sheet-extra').innerHTML=extra;
+  openModalNoFill('modal-quick');
+}
 
 function openModal(id){document.getElementById(id).classList.add('open');populateFieldSelects();if(id==='modal-field')buildFieldVarietyPick();}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
@@ -1446,12 +1803,46 @@ async function onWorkFieldChange(){
   document.getElementById('work-variety-group').style.display='none';
   document.getElementById('work-variety-pick').innerHTML='';
   document.getElementById('work-stage').innerHTML=stageOptions('');document.getElementById('work-stage-info')&&(document.getElementById('work-stage-info').innerHTML='');
+  document.querySelectorAll('#work-field-chips .plot-multi-chip').forEach(c=>c.classList.toggle('active',c.dataset.fid===fid));
+  updateWorkSaveBtn();
+}
+// 記入フォーム：圃場をチップで選ぶ（中身は隠したselectに入れる）
+async function renderWorkFieldChips(){
+  const wrap=document.getElementById('work-field-chips');if(!wrap)return;
+  const fields=await dbGetAll('fields');
+  const cur=document.getElementById('work-field').value;
+  wrap.innerHTML=fields.length?fields.map(f=>`<button class="plot-multi-chip ${f.id===cur?'active':''}" data-fid="${f.id}" onclick="pickWorkField('${f.id}')">${f.name}</button>`).join(''):'<div class="form-hint">「その他 › 圃場」から圃場を加えてください。</div>';
+}
+async function pickWorkField(fid){
+  await populateFieldSelects();
+  const sel=document.getElementById('work-field');
+  sel.value=fid;
+  await onWorkFieldChange();
+}
+function clearPlotMulti(){
+  selectedPlotIds=[];selectedWorkVariety=null;
+  document.querySelectorAll('#work-plot-multi .plot-multi-chip').forEach(c=>c.classList.remove('active'));
+  refreshVarietyPickAvailability();
+}
+function syncPlotAllChip(){
+  const all=document.querySelector('#work-plot-multi .plot-multi-chip.all');
+  if(all)all.classList.toggle('active',!selectedPlotIds.length);
+}
+// 「別の作業もいっしょに」：いまの作業をリストに積んで、作業と圃場を選びなおせるようにする
+async function addAnotherWork(){
+  if(!document.getElementById('work-field').value){showToast('先に圃場をえらんでください');return;}
+  const before=stagedWorks.length;
+  await addWorkToList();
+  if(stagedWorks.length===before)return;
+  const sel=document.getElementById('work-field');sel.value='';
+  await onWorkFieldChange();
+  const sheet=document.querySelector('#modal-work .modal-sheet');if(sheet)sheet.scrollTop=0;
 }
 async function buildPlotMulti(fid){
   const wrap=document.getElementById('work-plot-multi');
   if(!fid){wrap.innerHTML='';return;}
   const plots=(await dbGetAll('plots')).filter(p=>p.field_id===fid);
-  wrap.innerHTML=plots.map(p=>`<button class="plot-multi-chip" data-pid="${p.id}" onclick="togglePlotMulti('${p.id}',this)">${p.name}</button>`).join('');
+  wrap.innerHTML=`<button class="plot-multi-chip all active" onclick="clearPlotMulti()">ぜんぶ</button>`+plots.map(p=>`<button class="plot-multi-chip" data-pid="${p.id}" onclick="togglePlotMulti('${p.id}',this)">${p.name}</button>`).join('');
 }
 function togglePlotMulti(pid,btn){
   const i=selectedPlotIds.indexOf(pid);
@@ -1461,6 +1852,7 @@ function togglePlotMulti(pid,btn){
 }
 // 区画を1つだけ選んだら品種チップを出す。複数or0なら品種欄は隠す
 async function refreshVarietyPickAvailability(){
+  syncPlotAllChip();updateWorkSaveBtn();
   const grp=document.getElementById('work-variety-group');
   const wrap=document.getElementById('work-variety-pick');
   if(selectedPlotIds.length===1){
@@ -1564,7 +1956,15 @@ function removeStaged(i){stagedWorks.splice(i,1);renderStagedList();}
 function updateWorkSaveBtn(){
   const btn=document.getElementById('work-save-btn');
   if(!btn)return;
-  btn.textContent=stagedWorks.length?`${stagedWorks.length}件をまとめて記録する`:'記録する';
+  const fsel=document.getElementById('work-field');
+  const fid=fsel?fsel.value:'';
+  const extra=fid?1:0;
+  if(stagedWorks.length){btn.textContent=`${stagedWorks.length+extra}件をまとめて記録する`;return;}
+  if(!fid){btn.textContent='記録する';return;}
+  const fname=fsel.selectedOptions[0]?fsel.selectedOptions[0].text:'';
+  const pnames=selectedPlotIds.map(id=>{const c=document.querySelector(`#work-plot-multi .plot-multi-chip[data-pid="${id}"]`);return c?c.textContent:'';}).filter(Boolean);
+  const tgt=pnames.length?`${fname} ${pnames.slice(0,3).join('・')}${pnames.length>3?`ほか${pnames.length-3}`:''}`:`${fname} ぜんぶ`;
+  btn.textContent=`記録する：${selectedWorkType} ・ ${tgt}`;
 }
 
 async function onHarvestFieldChange(){await fillPlotSelect('harvest-plot',document.getElementById('harvest-field').value);document.getElementById('harvest-variety-group').style.display='none';}
@@ -1572,7 +1972,7 @@ async function onHarvestPlotChange(){const pid=document.getElementById('harvest-
 async function fillPlotSelect(sid,fid){const plots=(await dbGetAll('plots')).filter(p=>p.field_id===fid);document.getElementById(sid).innerHTML='<option value="">区画を選択</option>'+plots.map(p=>`<option value="${p.id}">${p.name}（${(p.varieties||[]).join('・')}）</option>`).join('');}
 
 function buildWorkTypeGrid(){document.getElementById('work-type-grid').innerHTML=WORK_TYPES.map(t=>`<button class="wt-chip ${t.label===selectedWorkType?'active':''}" onclick="selectWorkType('${t.label}',this)"><span class="wt-icon">${t.icon}</span><span class="wt-text">${t.label}</span></button>`).join('');}
-function selectWorkType(t,btn){selectedWorkType=t;document.querySelectorAll('.wt-chip').forEach(c=>c.classList.remove('active'));btn.classList.add('active');toggleWorkSprayFields();}
+function selectWorkType(t,btn){selectedWorkType=t;document.querySelectorAll('.wt-chip').forEach(c=>c.classList.remove('active'));btn.classList.add('active');toggleWorkSprayFields();updateWorkSaveBtn();}
 async function toggleWorkSprayFields(){
   const box=document.getElementById('work-spray-fields');
   if(!box)return;
@@ -1627,7 +2027,7 @@ function openWorkForm(t){selectedWorkType=t;buildWorkTypeGrid();document.getElem
   workPhotos=[];renderWorkPhotoThumbs();
   renderTemplateChips();
   document.querySelectorAll('#modal-work .opt-details').forEach(d=>d.open=false);
-  openModal('modal-work');}
+  openModal('modal-work');renderWorkFieldChips();updateWorkSaveBtn();}
 
 function buildFieldVarietyPick(){fieldFormVarieties=[];document.getElementById('field-variety-pick').innerHTML=VARIETIES.map(v=>`<button class="vp-chip" onclick="toggleFieldVariety('${v.name.replace(/'/g,"\\'")}',this)">${v.name}</button>`).join('');}
 function toggleFieldVariety(v,btn){const i=fieldFormVarieties.indexOf(v);if(i>=0){fieldFormVarieties.splice(i,1);btn.classList.remove('active');}else{fieldFormVarieties.push(v);btn.classList.add('active');}}
@@ -1635,13 +2035,13 @@ function toggleFieldVariety(v,btn){const i=fieldFormVarieties.indexOf(v);if(i>=0
 async function saveWork(){
   const date=document.getElementById('work-date').value;
   if(!date){showToast('作業日を入れてください');return;}
-  // リストが空なら、いま選んでいる作業を自動で1件足す
-  if(!stagedWorks.length){
-    const fid=document.getElementById('work-field').value;
-    if(!fid){showToast('圃場を選んで「リストに足す」を押してください');return;}
+  // いま選んでいる作業（圃場をえらんでいれば）もリストに足してから記録する
+  if(document.getElementById('work-field').value){
+    const before=stagedWorks.length;
     await addWorkToList();
-    if(!stagedWorks.length)return; // 足せなかった（区画未選択など）
+    if(stagedWorks.length===before)return; // 足せなかった（薬剤名がないなど）
   }
+  if(!stagedWorks.length){showToast('圃場をえらんでください');return;}
   const iso=isoWeek(date);
   const weather=collectWorkWeather();
   const comment=document.getElementById('work-comment').value;
@@ -2193,89 +2593,348 @@ function workTargetLabel(w, plotMap, fieldMap){
   return lbl;
 }
 
+// ── ホーム画面 ──
+// ① 今日（天気＋次にやること） ② すぐ記入 ③ 進捗（区画×作業） ④ 最近の履歴 ＋ 下段（気がかり・去年の今ごろ・今月の天気）
+function escH(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function workIcon(t){return (WORK_TYPES.find(x=>x.label===t)||{}).icon||'✎';}
+function sortWorksNewest(works){
+  return works.filter(w=>w.work_date).sort((a,b)=>{
+    const dc=b.work_date.localeCompare(a.work_date);if(dc)return dc;
+    return (b.created_at||'').localeCompare(a.created_at||'');
+  });
+}
+function daysBetween(a,b){return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000);}
+function shortMD(ds){const d=new Date(ds+'T00:00:00');return `${d.getMonth()+1}/${d.getDate()}`;}
+// ホームで使う「次にやる区画」（進捗表の枠線に使う）
+let homeNextCells={};
+
+// 各作業の「いま進めている巡」と、まだの区画を出す
+function progressStatus(works, plots, progressRows){
+  const out={};
+  for(const w of PROGRESS_WORKS){
+    const prog=buildPlotProgress(works,plots,progressRows,w);
+    const comp=plots.map(p=>({p,c:prog[p.id]?prog[p.id].completedRounds:0}));
+    const maxR=Math.max(0,...comp.map(x=>x.c));
+    const remaining=maxR>0?comp.filter(x=>x.c<maxR).map(x=>x.p):[];
+    const last=sortWorksNewest(works.filter(x=>x.work_type===w))[0];
+    out[w]={prog,maxR,remaining,lastDate:last?last.work_date:null,overall:overallRound(prog,plots)};
+  }
+  return out;
+}
+
+// 次にやること（1つ）を決める
+function decideNextTask(plan, pstat, plots, fieldMap, todayStr){
+  // 1) 防除：防除暦の期間中で、めやすが3日以内（過ぎていても）
+  let spray=null;
+  if(plan&&plan.scheduleInfo){
+    const d=daysBetween(todayStr,plan.suggested);
+    spray={d,plan};
+  }
+  if(spray&&spray.d<=3){return {kind:'spray',...spray};}
+  // 2) 途中の巡がある作業（最近30日以内に動いたもの）。残りが少ない順＝もうすぐ終わる順
+  const cands=PROGRESS_WORKS.map(w=>({w,...pstat[w]}))
+    .filter(x=>x.remaining.length&&x.lastDate&&daysBetween(x.lastDate,todayStr)<=30)
+    .sort((a,b)=>a.remaining.length-b.remaining.length||(b.lastDate||'').localeCompare(a.lastDate||''));
+  if(cands.length){return {kind:'round',...cands[0]};}
+  // 3) 防除が1週間以内
+  if(spray&&spray.d<=7){return {kind:'spray',...spray};}
+  return null;
+}
+function plotListLabel(list, fieldMap){
+  // 圃場ごとにまとめて「余川 A-3・B-1」の形に
+  const by={};
+  list.forEach(p=>{const fn=fieldMap[p.field_id]?.name||'';(by[fn]=by[fn]||[]).push(p.name);});
+  const parts=Object.entries(by).map(([f,ns])=>`${f} ${ns.slice(0,3).join('・')}${ns.length>3?` ほか${ns.length-3}`:''}`);
+  return parts.slice(0,2).join(' ／ ')+(parts.length>2?' …':'');
+}
+
 async function renderDashboard(){
   const now=new Date(),days=['日','月','火','水','木','金','土'];
-  document.getElementById('hero-date').textContent=`${now.getFullYear()}年${now.getMonth()+1}月${now.getDate()}日（${days[now.getDay()]}）`;
+  const todayStr=now.toISOString().split('T')[0];
+  document.getElementById('hero-date').textContent=`${now.getMonth()+1}月${now.getDate()}日（${days[now.getDay()]}）`;
   const [fields,plots,works,harvest,progressRows,sprays]=await Promise.all([dbGetAll('fields'),dbGetAll('plots'),dbGetAll('work_records'),dbGetAll('harvest'),dbGetAll('progress'),dbGetAll('spray')]);
-  document.getElementById('hero-subtitle').textContent=`${fields.length} 圃場 ・ ${plots.length} 区画を見守り中`;
   const plotMap=Object.fromEntries(plots.map(p=>[p.id,p])),fieldMap=Object.fromEntries(fields.map(f=>[f.id,f]));
 
-  // ① 作業の巡目
-  const tEl=document.getElementById('dash-trellis-list');
-  if(fields.length===0){tEl.innerHTML='<div class="empty-state"><div class="empty-icon">🌿</div><div class="empty-text">圃場を加えると<br>作業の巡目が見られます</div></div>';}
-  else{
-    tEl.innerHTML=PROGRESS_WORKS.map(w=>{
-      const prog=buildPlotProgress(works,plots,progressRows,w);
-      const oround=overallRound(prog,plots);
-      const pcts=plots.map(p=>prog[p.id]?prog[p.id].pct:0);
-      const avg=pcts.length?Math.round(pcts.reduce((s,v)=>s+v,0)/pcts.length):0;
-      const icon=(WORK_TYPES.find(t=>t.label===w)||{}).icon||'';
-      const label=oround>0?`${oround}巡目完了`:'1巡目';
-      const c=barColor(avg);
-      return `<div class="progress-item"><span class="progress-name">${icon} ${w}</span><div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${avg}%;background:${c}"></div></div><span class="progress-pct" style="color:${c};font-size:11px;white-space:nowrap">${label}</span></div>`;
-    }).join('');
+  // 見出し右：生育ステージ（45日以内の記録があるとき）＋圃場数
+  const stageRec=sortWorksNewest(works.filter(w=>w.stage))[0];
+  let sub=`${fields.length}圃場・${plots.length}区画`;
+  if(stageRec&&STAGE_MAP[stageRec.stage]&&daysBetween(stageRec.work_date,todayStr)<=45){
+    sub=`E-L${STAGE_MAP[stageRec.stage].el} ${stageRec.stage} ・ `+sub;
   }
+  document.getElementById('hero-subtitle').textContent=sub;
 
-  // ② 生育ステージ（直近のステージと次まで）
-  const stage=currentStageFromWorks(works);
-  const stEl=document.getElementById('dash-stage');
-  if(stage&&STAGE_MAP[stage]){
-    const s=STAGE_MAP[stage];const idx=STAGES.indexOf(stage);const nextName=idx>=0&&idx<STAGES.length-1?STAGES[idx+1]:null;
-    stEl.innerHTML=`<div class="section"><div class="dash-stage-card">
-      <div class="dash-stage-now"><span class="dash-stage-el">E-L${s.el}</span> ${stage}</div>
-      <div class="dash-stage-desc">${s.desc}</div>
-      ${nextName&&s.daysToNext?`<div class="dash-stage-next">つぎは「${nextName}」まで、目安 ${s.daysToNext[0]}〜${s.daysToNext[1]}日</div>`:''}
-    </div></div>`;
-  }else{stEl.innerHTML='';}
-
-  // ③' 去年の今ごろ（同じ週±1週の作業を集計）
-  renderDashLastYear(works);
-
-  // ③ 発生メモ（病害虫）
-  const pestList=works.filter(w=>w.pest&&w.work_date).sort((a,b)=>b.work_date.localeCompare(a.work_date)).slice(0,3);
-  const pEl=document.getElementById('dash-pest');
-  if(pestList.length){
-    pEl.innerHTML=`<div class="section"><div class="section-header"><span class="section-title"><span class="dot"></span>気がかり（病害虫）</span><span class="section-link" onclick="switchTab('spray')">防除暦 →</span></div>
-      <div class="card" style="padding:4px 18px">${pestList.map(w=>{const f=fieldMap[w.field_id];const d=w.work_date.slice(5).replace('-','/');return `<div class="dash-pest-item"><span class="dash-pest-mark">🐛</span><div class="dash-pest-info"><div class="dash-pest-text">${w.pest}</div><div class="dash-pest-where">${f?f.name:''}${w.plot_id&&plotMap[w.plot_id]?' › '+plotMap[w.plot_id].name:''}</div></div><span class="dash-pest-date">${d}</span></div>`;}).join('<div class="divider"></div>')}</div></div>`;
-  }else{pEl.innerHTML='';}
-
-  // ④ 次の防除めやす
+  // ① 次にやること
+  const pstat=progressStatus(works,plots,progressRows);
   const plan=buildSprayPlan(sprays, works);
-  const nsEl=document.getElementById('dash-nextspray');
-  if(plan){
-    const si=plan.scheduleInfo;
-    const rainNote=plan.notes.find(n=>n.type==='rain');
-    nsEl.innerHTML=`<div class="section"><div class="dash-card dash-nextspray-card" onclick="switchTab('spray')">
-      <div class="dash-card-head"><span class="dash-card-icon">💧</span><span class="dash-card-title">次の防除のめやす</span><span class="dash-card-go">›</span></div>
-      <div class="dash-nextspray-date">${fmtMD(plan.suggested)}ごろ${si?` ・ 第${si.no}回`:''}</div>
-      ${si?`<div class="dash-nextspray-agents">${si.agents.map(a=>`<span class="spray-agent-chip">${a}</span>`).join('')}</div>`:''}
-      ${rainNote?`<div class="dash-nextspray-rain">🌧 ${rainNote.text}</div>`:''}
-    </div></div>`;
-  }else{nsEl.innerHTML='';}
-
-  // ⑤ 今月の雨量・日照（実測キャッシュから・代表は余川）＋収穫期は収量
-  const climEl=document.getElementById('dash-climate');
-  const yk=fields.find(f=>f.id==='f_yokawa')||fields.find(f=>f.lat!=null);
-  const ym=now.getFullYear()+'_'+(now.getMonth()+1);
-  let climHtml='';
-  if(yk && cmpWxCache[`${yk.id}_${now.getFullYear()}_${now.getMonth()+1}`]){
-    const c=cmpWxCache[`${yk.id}_${now.getFullYear()}_${now.getMonth()+1}`];
-    climHtml=`<div class="dash-clim-item"><div class="dash-clim-val">${c.rain!=null?Math.round(c.rain):'—'}<span class="dash-clim-unit">mm</span></div><div class="dash-clim-label">今月の雨量</div></div>
-      <div class="dash-clim-item"><div class="dash-clim-val">${c.sun!=null?Math.round(c.sun):'—'}<span class="dash-clim-unit">h</span></div><div class="dash-clim-label">今月の日照</div></div>`;
+  const next=decideNextTask(plan,pstat,plots,fieldMap,todayStr);
+  homeNextCells={};
+  const nEl=document.getElementById('dash-next');
+  if(next&&next.kind==='spray'){
+    const si=next.plan.scheduleInfo;const d=next.d;
+    const when=d<0?`${-d}日すぎています`:d===0?'今日がめやす':`あと${d}日（${fmtMD(next.plan.suggested)}ごろ）`;
+    const rain=next.plan.notes.find(n=>n.type==='rain');
+    nEl.innerHTML=`<div class="home-next" onclick="quickEntry('防除')">
+      <div class="home-next-lbl">次にやること</div>
+      <div class="home-next-main">💧 防除${si?` 第${si.no}回`:''}</div>
+      <div class="home-next-sub">${when}${si&&si.agents&&si.agents.length?` ・ ${escH(si.agents.slice(0,2).join('、'))}`:''}${rain?`<br>🌧 ${escH(rain.text)}`:''}</div>
+    </div>`;
+  }else if(next&&next.kind==='round'){
+    const round=next.maxR;
+    next.remaining.forEach(p=>{homeNextCells[next.w+'|'+p.id]=true;});
+    const since=next.lastDate?daysBetween(next.lastDate,todayStr):null;
+    const firstField=next.remaining[0]?.field_id||'';
+    nEl.innerHTML=`<div class="home-next" onclick="quickEntry('${next.w}','${firstField}',[${next.remaining.filter(p=>p.field_id===firstField).map(p=>`'${p.id}'`).join(',')}])">
+      <div class="home-next-lbl">次にやること</div>
+      <div class="home-next-main">${workIcon(next.w)} ${next.w} ${round}巡目 のこり${next.remaining.length}区画</div>
+      <div class="home-next-sub">${escH(plotListLabel(next.remaining,fieldMap))}${since===0?' ・ 今日も作業あり':since!=null?` ・ 前回から${since}日`:''}</div>
+    </div>`;
   }else{
-    climHtml=`<div class="dash-clim-item" style="grid-column:span 2"><div class="dash-clim-fetch" onclick="dashFetchClimate()">📡 今月の雨量・日照をとりこむ</div></div>`;
+    const stageTxt=stageRec&&STAGE_MAP[stageRec.stage]?STAGE_MAP[stageRec.stage].work:'';
+    nEl.innerHTML=`<div class="home-next quiet" onclick="switchTab('spray')">
+      <div class="home-next-lbl">次にやること</div>
+      <div class="home-next-main">急ぎの作業はありません</div>
+      <div class="home-next-sub">${plan&&plan.suggested?`次の防除めやす ${fmtMD(plan.suggested)}`:escH(stageTxt||'防除暦を見る ›')}</div>
+    </div>`;
   }
-  // 収穫期（9〜11月）は収量も
-  const mon=now.getMonth()+1;
-  let harvestHtml='';
-  if(mon>=9&&mon<=11){
-    const total=harvest.reduce((s,h)=>s+(h.weight_kg||0),0);
-    harvestHtml=`<div class="dash-clim-item"><div class="dash-clim-val">${Math.round(total).toLocaleString()}<span class="dash-clim-unit">kg</span></div><div class="dash-clim-label">収穫合計</div></div>`;
-  }
-  climEl.innerHTML=`<div class="section"><div class="dash-clim-row">${climHtml}${harvestHtml}</div></div>`;
 
-  // ⑥ 天気と数日の予報（最後にDOM確定してから予報取得）
+  // ② すぐ記入は右下の＋（openQuickSheet）で開く
+  // ③ 進捗（区画×作業）
+  renderProgressGrid(fields,plots,pstat,works,todayStr);
+  // ④ 最近の履歴
+  renderHistory7(works,fieldMap,todayStr);
+  // 下段
+  renderDashPest(works,fieldMap,plotMap,todayStr);
+  renderDashLastYear(works);
+  renderDashClimate(fields,harvest,now);
+  // 天気（最後に）：今日のタイル・4日分、1時間ごとの予報と雨雲レーダー
   renderDashWeather();
+  openWeatherDetail();
+}
+
+// ② すぐ記入：⚡前回と同じ＋よく使う作業
+function renderQuickEntry(works,fieldMap,plotMap,todayStr,elId){
+  const el=document.getElementById(elId||'dash-quick');
+  const sorted=sortWorksNewest(works);
+  let html='';
+  const last=sorted[0];
+  if(last){
+    // 同じ日・同じ作業・同じ圃場の記録をまとめて「前回」とする
+    const batch=sorted.filter(w=>w.work_date===last.work_date&&w.work_type===last.work_type&&w.field_id===last.field_id);
+    const pids=[...new Set(batch.map(w=>w.plot_id).filter(Boolean))];
+    const fn=fieldMap[last.field_id]?.name||'';
+    const tgt=pids.length?`${fn} ${pids.slice(0,3).map(id=>plotMap[id]?.name||'').join('・')}${pids.length>3?` ほか${pids.length-3}`:''}`:`${fn} ぜんぶ`;
+    html+=`<button class="quick-last" onclick="quickEntry('${last.work_type}','${last.field_id||''}',[${pids.map(id=>`'${id}'`).join(',')}],true)">
+      <span class="quick-last-icon">⚡</span>
+      <span style="flex:1;min-width:0"><span class="quick-last-main">前回と同じ：${workIcon(last.work_type)} ${escH(last.work_type)}</span><br><span class="quick-last-sub">${escH(tgt)} ・ ${shortMD(last.work_date)}の記録から</span></span>
+      <span style="color:var(--dusk);font-size:18px">›</span>
+    </button>`;
+  }
+  // 直近60日でよく使った作業（日数で数える）。足りなければ全期間・既定の順で埋める
+  const since=fmtDate(todayStr,-60);
+  const score={};
+  const seen=new Set();
+  sorted.forEach(w=>{const k=w.work_date+'|'+w.work_type;if(seen.has(k))return;seen.add(k);score[w.work_type]=(score[w.work_type]||0)+(w.work_date>=since?100:1);});
+  const order=WORK_TYPES.map(t=>t.label).filter(l=>l!=='その他');
+  const types=order.slice().sort((a,b)=>(score[b]||0)-(score[a]||0)||order.indexOf(a)-order.indexOf(b)).slice(0,7);
+  html+=`<div class="quick-wrap" style="margin-top:${last?'8px':'0'}">${types.map(t=>`<button class="quick-chip" onclick="quickEntry('${t}')"><span class="quick-chip-icon">${workIcon(t)}</span>${t}</button>`).join('')}<button class="quick-chip" onclick="quickEntry('その他')"><span class="quick-chip-icon">＋</span>ほか</button></div>`;
+  html+=`<button class="quick-import" onclick="openImport()">📋 日報から取り込む<span>日報の文章を貼りつけてまとめて記録</span></button>`;
+  el.innerHTML=html;
+}
+
+// 作業フォームを、作業・圃場・区画をえらんだ状態で開く
+async function quickEntry(type, fieldId, plotIds, sameAsLast){
+  closeModal('modal-quick');
+  openWorkForm(type);
+  const works=await dbGetAll('work_records');
+  // 圃場の指定がなければ、その作業を前回した圃場をえらんでおく
+  if(!fieldId&&type!=='その他'){
+    const lastOfType=sortWorksNewest(works.filter(w=>w.work_type===type))[0];
+    if(lastOfType)fieldId=lastOfType.field_id;
+  }
+  if(fieldId){
+    await populateFieldSelects();
+    const sel=document.getElementById('work-field');
+    sel.value=fieldId;
+    if(sel.value===fieldId){
+      await onWorkFieldChange();
+      (plotIds||[]).forEach(pid=>{
+        const chip=document.querySelector(`#work-plot-multi .plot-multi-chip[data-pid="${pid}"]`);
+        if(chip&&!selectedPlotIds.includes(pid)){selectedPlotIds.push(pid);chip.classList.add('active');}
+      });
+      refreshVarietyPickAvailability();
+    }
+  }
+  if(sameAsLast){
+    await applyLastLikeWork();
+    // 防除なら薬剤も前回と同じに
+    if(type==='防除'){
+      const lastSpray=sortWorksNewest(works.filter(w=>w.work_type==='防除'&&w.spray))[0];
+      if(lastSpray&&lastSpray.spray){
+        const s=lastSpray.spray;
+        const set=(id,v)=>{const e=document.getElementById(id);if(e&&v!=null)e.value=v;};
+        set('work-spray-agent',s.agent);set('work-spray-target',s.target);set('work-spray-dilution',s.dilution);set('work-spray-amount',s.amount);
+      }
+    }
+  }
+}
+
+// ── 遅れの基準日数（前回からこの日数がたったら赤くする） ──
+// 目安：新梢がよく伸びる時期の、ふつうの作業間隔。草刈りは区画ごと、摘芯・誘引は品種ごとに変えられる。
+// 樹勢が強めといわれる品種は、摘芯・誘引を2日短くしておく（あくまで最初の目安。詳細設定で直せる）。
+const OVERDUE_DEFAULT={
+  base:{'摘芯':12,'誘引':10,'草刈り':21},
+  byVariety:{
+    'ソーヴィニヨン・ブラン':{'摘芯':10,'誘引':8},
+    'アルバリーニョ':{'摘芯':10,'誘引':8},
+    'プティ・マンサン':{'摘芯':10,'誘引':8},
+    'メルロー':{'摘芯':10,'誘引':8}
+  }
+};
+const VARIETY_WORKS=['摘芯','誘引']; // 品種ごとに変えられる作業
+let OVERDUE_CFG=JSON.parse(JSON.stringify(OVERDUE_DEFAULT));
+async function loadOverdueCfg(){try{const m=(await dbGetAll('meta')).find(x=>x.id==='overdueCfg');if(m&&m.data)OVERDUE_CFG={base:{...OVERDUE_DEFAULT.base,...(m.data.base||{})},byVariety:m.data.byVariety||{}};}catch(e){}}
+// 詳細設定の画面：作業ごとの基準と、品種ごとの基準（いま区画に植わっている品種だけ並べる）
+function renderSettingsForm(cfg, varieties){
+  document.getElementById('set-base').innerHTML=`<div class="set-grid">${PROGRESS_WORKS.map(w=>`
+    <label class="set-cell"><span>${workIcon(w)} ${w}</span><span class="set-in"><input type="number" min="1" max="90" step="1" inputmode="numeric" id="set-base-${w}" value="${cfg.base[w]||''}">日</span></label>`).join('')}</div>`;
+  document.getElementById('set-variety').innerHTML=varieties.length?`<table class="set-table"><tr><th></th>${VARIETY_WORKS.map(w=>`<th>${workIcon(w)} ${w}</th>`).join('')}</tr>${varieties.map((v,vi)=>`
+    <tr><td class="set-vname">${escH(v)}</td>${VARIETY_WORKS.map(w=>{const val=cfg.byVariety[v]&&cfg.byVariety[v][w];return `<td><span class="set-in"><input type="number" min="1" max="90" step="1" inputmode="numeric" data-v="${vi}" data-w="${w}" value="${val||''}" placeholder="${cfg.base[w]}">日</span></td>`;}).join('')}</tr>`).join('')}</table>`:'<div class="form-hint">区画に品種を登録すると、ここで品種ごとに決められます。</div>';
+}
+let settingsVarieties=[];
+async function openSettings(){
+  const plots=await dbGetAll('plots');
+  settingsVarieties=[...new Set(plots.flatMap(p=>p.varieties||[]))].filter(v=>v&&v!=='未定');
+  renderSettingsForm(OVERDUE_CFG, settingsVarieties);
+  openModalNoFill('modal-settings');
+}
+async function saveSettings(){
+  const base={};
+  for(const w of PROGRESS_WORKS){const n=parseInt(document.getElementById('set-base-'+w).value);if(!(n>0)){showToast(`${w}の日数を入れてください`);return;}base[w]=n;}
+  const byVariety={};
+  document.querySelectorAll('#set-variety input[data-v]').forEach(inp=>{
+    const n=parseInt(inp.value);if(!(n>0))return;
+    const v=settingsVarieties[+inp.dataset.v];(byVariety[v]=byVariety[v]||{})[inp.dataset.w]=n;
+  });
+  OVERDUE_CFG={base,byVariety};
+  await dbPut('meta',{id:'overdueCfg',data:OVERDUE_CFG});
+  closeModal('modal-settings');showToast('基準の日数を保存しました');
+  renderTab(currentTab);
+}
+function resetSettings(){renderSettingsForm(JSON.parse(JSON.stringify(OVERDUE_DEFAULT)), settingsVarieties);showToast('目安の日数を入れました。「保存する」で決まります');}
+// 区画ごとの基準日数：区画に品種がいくつかあるときは、いちばん短い日数を使う
+function overdueLimit(w, plot){
+  const base=OVERDUE_CFG.base[w]||14;
+  if(!VARIETY_WORKS.includes(w))return base;
+  const vs=(plot&&plot.varieties)||[];
+  const lims=vs.map(v=>OVERDUE_CFG.byVariety[v]&&OVERDUE_CFG.byVariety[v][w]).filter(n=>n>0);
+  return lims.length?Math.min(...lims):base;
+}
+// 開いている圃場（描きなおしても開いたままにする）
+const pgOpenFields=new Set();
+function togglePgField(fid,open){if(open)pgOpenFields.add(fid);else pgOpenFields.delete(fid);}
+
+// 区画×作業ごとに、前回の日付と経過日数・遅れかどうかを出す
+// ・圃場ぜんぶへの記録は、その圃場の全区画に入れる
+// ・その作業を今シーズン（45日以内）にしていなければ、遅れとは見ない（冬に全部赤くならないように）
+function overdueStatus(works, plots, todayStr){
+  const out={}; // w -> plotId -> {last, days, overdue}
+  for(const w of PROGRESS_WORKS){
+    const ws=works.filter(x=>x.work_type===w&&x.work_date);
+    const lastAny=ws.reduce((m,x)=>x.work_date>m?x.work_date:m,'');
+    const active=lastAny&&daysBetween(lastAny,todayStr)<=45;
+    // 今シーズンの最初の記録（連続して動いている期間の始まりのめやす）
+    const seasonStart=active?ws.filter(x=>daysBetween(x.work_date,todayStr)<=120).reduce((m,x)=>!m||x.work_date<m?x.work_date:m,''):'';
+    out[w]={};
+    for(const p of plots){
+      const lim=overdueLimit(w,p);
+      const last=ws.filter(x=>x.plot_id===p.id||(!x.plot_id&&x.field_id===p.field_id)).reduce((m,x)=>x.work_date>m?x.work_date:m,'');
+      const days=last?daysBetween(last,todayStr):null;
+      let overdue=false;
+      if(active){
+        if(last)overdue=days>=lim;
+        else overdue=!!seasonStart&&daysBetween(seasonStart,todayStr)>=lim; // 今シーズンまだ一度もしていない
+      }
+      out[w][p.id]={last,days,overdue,lim};
+    }
+  }
+  return out;
+}
+
+// ③ 進捗：圃場ごとにたたんだ表。色の濃さ＝済んだ巡の数、赤＝前回から日にちがたっている
+function renderProgressGrid(fields,plots,pstat,works,todayStr){
+  const el=document.getElementById('dash-progress');
+  if(!fields.length||!plots.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">🌿</div><div class="empty-text">圃場と区画を加えると<br>ここに進捗が出ます</div></div>';return;}
+  const od=overdueStatus(works,plots,todayStr);
+  const cls=n=>'pg-r'+Math.min(n,4);
+  const head=`<tr><th></th>${PROGRESS_WORKS.map(w=>`<th class="pg-head-work" onclick="progressWorkType='${w}';switchTab('trellis')">${workIcon(w)} ${w}</th>`).join('')}</tr>`;
+  // 作業ごとの全体（いちばん上に1行で）
+  const totals=`<div class="pg-totals">${PROGRESS_WORKS.map(w=>{
+    const late=plots.filter(p=>od[w][p.id].overdue).length;
+    return `<span class="pg-total ${late?'late':''}">${workIcon(w)} ${w} ${pstat[w].overall?`${pstat[w].overall}巡済`:'—'}${late?` ・ 遅れ${late}`:''}</span>`;
+  }).join('')}</div>`;
+  let blocks='';
+  for(const f of fields){
+    const fp=plots.filter(p=>p.field_id===f.id);
+    if(!fp.length)continue;
+    // 見出し用：この圃場で遅れている区画（作業ごと）
+    const lateBy=PROGRESS_WORKS.map(w=>({w,n:fp.filter(p=>od[w][p.id].overdue).length})).filter(x=>x.n);
+    const lateTotal=new Set(fp.filter(p=>PROGRESS_WORKS.some(w=>od[w][p.id].overdue)).map(p=>p.id)).size;
+    const tag=lateTotal
+      ?`<span class="pg-tag late">⚠ ${lateBy.map(x=>`${x.w}${x.n}`).join('・')}</span>`
+      :`<span class="pg-tag ok">✓ 遅れなし</span>`;
+    const rows=fp.map(p=>`<tr><td class="pg-plot">${escH(p.name)}</td>${PROGRESS_WORKS.map(w=>{
+      const pr=pstat[w].prog[p.id]||{completedRounds:0,pct:0,round:1};
+      const o=od[w][p.id];
+      const n=pr.completedRounds;
+      const partial=pr.pct>0&&pr.pct<100;
+      const nx=homeNextCells[w+'|'+p.id]?' pg-next':'';
+      const txt=n?`${n}${partial?'<span style="font-weight:400">+</span>':''}`:(partial?`${pr.pct}%`:'–');
+      const ago=o.days!=null?`<span class="pg-ago">${o.days===0?'今日':o.days+'日前'}</span>`:(o.overdue?'<span class="pg-ago">未</span>':'');
+      return `<td class="pg-cell ${cls(n)}${nx}${o.overdue?' pg-late':''}" title="${escH(w)}：${n}巡済${o.last?` ・ 前回 ${shortMD(o.last)}`:''} ・ 基準${o.lim}日" onclick="quickEntry('${w}','${f.id}',['${p.id}'])">${txt}${ago}</td>`;
+    }).join('')}</tr>`).join('');
+    blocks+=`<details class="pg-field-box ${lateTotal?'has-late':''}" ${pgOpenFields.has(f.id)?'open':''} ontoggle="togglePgField('${f.id}',this.open)">
+      <summary><span class="pg-field-name">${escH(f.name)}</span><span class="pg-field-count">${fp.length}区画</span>${tag}</summary>
+      <table class="pg-table">${head}${rows}</table>
+    </details>`;
+  }
+  el.innerHTML=`<div class="pg-wrap">${totals}${blocks}
+    <div class="pg-legend"><span><i class="pg-r0"></i>まだ</span><span><i class="pg-r1"></i>1巡</span><span><i class="pg-r2"></i>2巡</span><span><i class="pg-r3"></i>3巡〜</span><span><i style="background:none;outline:2px solid #B03A3A;outline-offset:-2px"></i>遅れ</span><span><i style="background:none;outline:2px solid var(--dusk);outline-offset:-2px"></i>次にやる</span></div>
+    <div class="pg-legend" style="margin-top:2px">赤は前回から基準の日数（${PROGRESS_WORKS.map(w=>`${w}${OVERDUE_CFG.base[w]}日`).join('・')}、品種で変わります）以上たった区画。マスを押すと記入できます。<span class="section-link" onclick="openSettings()">基準を変える ›</span></div></div>`;
+}
+
+// ④ 最近の履歴（7日）：日付ごとに作業アイコンと区画数。記録のない日はまとめる
+function renderHistory7(works,fieldMap,todayStr){
+  const el=document.getElementById('dash-history');
+  const dw=['日','月','火','水','木','金','土'];
+  const rows=[];let emptyRun=[];
+  const flushEmpty=()=>{if(!emptyRun.length)return;const a=emptyRun[emptyRun.length-1],b=emptyRun[0];rows.push(`<div class="hist-row" style="cursor:default"><span class="hist-date" style="font-weight:400;color:var(--text-muted)">${a===b?shortMD(a):`${shortMD(a)}〜${shortMD(b)}`}</span><span class="hist-none">記録なし</span></div>`);emptyRun=[];};
+  for(let i=0;i<7;i++){
+    const ds=fmtDate(todayStr,-i);
+    const day=works.filter(w=>w.work_date===ds);
+    if(!day.length){if(i===0){rows.push(`<div class="hist-row" style="cursor:default"><span class="hist-date today">今日</span><span class="hist-none">まだ記録なし</span></div>`);}else{emptyRun.push(ds);}continue;}
+    flushEmpty();
+    const by={};
+    day.forEach(w=>{const k=w.work_type;if(!by[k])by[k]={plots:new Set(),fields:new Set()};if(w.plot_id)by[k].plots.add(w.plot_id);else by[k].fields.add(w.field_id);});
+    const items=Object.entries(by).map(([t,v])=>{
+      const parts=[];if(v.plots.size)parts.push(`${v.plots.size}区画`);if(v.fields.size)parts.push([...v.fields].map(f=>(fieldMap[f]?.name||'')+'ぜんぶ').join('・'));
+      return `<span>${workIcon(t)} ${escH(t)} <span style="color:var(--text-muted)">${parts.join('＋')}</span></span>`;
+    }).join('');
+    const d=new Date(ds+'T00:00:00');
+    rows.push(`<div class="hist-row" onclick="switchTab('work')"><span class="hist-date ${i===0?'today':''}">${i===0?'今日':i===1?'きのう':shortMD(ds)+`(${dw[d.getDay()]})`}</span><span class="hist-items">${items}</span></div>`);
+  }
+  flushEmpty();
+  el.innerHTML=`<div class="hist-list">${rows.join('')}</div>`;
+}
+
+// 下段：気がかり（病害虫）
+function renderDashPest(works,fieldMap,plotMap,todayStr){
+  const pEl=document.getElementById('dash-pest');
+  const pestList=sortWorksNewest(works.filter(w=>w.pest)).slice(0,5);
+  if(!pestList.length){pEl.innerHTML='';return;}
+  const recent=pestList.filter(w=>daysBetween(w.work_date,todayStr)<=30).length;
+  pEl.innerHTML=`<details><summary>🐛 気がかり${recent?`<span class="warn">（30日以内 ${recent}件）</span>`:''}<span style="font-size:11px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%">${escH(pestList[0].pest)}</span></summary>
+    <div class="more-body">${pestList.map(w=>{const f=fieldMap[w.field_id];return `<div class="dash-pest-item"><div class="dash-pest-info"><div class="dash-pest-text">${escH(w.pest)}</div><div class="dash-pest-where">${escH(f?f.name:'')}${w.plot_id&&plotMap[w.plot_id]?' › '+escH(plotMap[w.plot_id].name):''}</div></div><span class="dash-pest-date">${shortMD(w.work_date)}</span></div>`;}).join('<div class="divider"></div>')}
+    <div class="section-link" style="text-align:right;padding-top:6px" onclick="switchTab('spray')">防除暦 →</div></div></details>`;
 }
 
 // 去年の同じ週（±1週）に何をしていたかを集計
@@ -2298,41 +2957,205 @@ function renderDashLastYear(works){
   const el=document.getElementById('dash-lastyear');if(!el)return;
   const s=lastYearSameWeekSummary(works);
   if(!s){el.innerHTML='';return;}
-  const md=ds=>{const d=new Date(ds+'T00:00:00');return `${d.getMonth()+1}/${d.getDate()}`;};
-  el.innerHTML=`<div class="section"><div class="section-header"><span class="section-title"><span class="dot"></span>去年の今ごろ（${s.year}年）</span></div>
-    <div class="card" style="padding:14px 18px">
-      <div class="dash-lastyear-period">${md(s.dateFrom)}〜${md(s.dateTo)}ごろの記録</div>
-      <div class="dash-lastyear-list">${s.items.map(it=>`<span class="spray-agent-chip">${it.icon} ${it.type} ×${it.count}</span>`).join('')}</div>
-    </div></div>`;
+  el.innerHTML=`<details><summary>📅 去年の今ごろ<span style="font-size:11px;color:var(--text-muted)">${s.items.slice(0,2).map(it=>`${it.icon}${escH(it.type)}`).join(' ')}</span></summary>
+    <div class="more-body">
+      <div class="dash-lastyear-period">${s.year}年 ${shortMD(s.dateFrom)}〜${shortMD(s.dateTo)}ごろの記録</div>
+      <div class="dash-lastyear-list" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${s.items.map(it=>`<span class="spray-agent-chip">${it.icon} ${escH(it.type)} ×${it.count}</span>`).join('')}</div>
+      <div class="section-link" style="text-align:right;padding-top:8px" onclick="switchTab('compare')">去年とくらべる →</div>
+    </div></details>`;
 }
 
-// ホームの天気カードを描画（予報キャッシュを使用、無ければ取得）
+// 下段：今月の雨量・日照（実測キャッシュから・代表は余川）＋収穫期は収量
+function renderDashClimate(fields,harvest,now){
+  const climEl=document.getElementById('dash-climate');
+  const yk=fields.find(f=>f.id==='f_yokawa')||fields.find(f=>f.lat!=null);
+  const c=yk?cmpWxCache[`${yk.id}_${now.getFullYear()}_${now.getMonth()+1}`]:null;
+  const mon=now.getMonth()+1;
+  const total=(mon>=9&&mon<=11)?harvest.reduce((s,h)=>s+(h.weight_kg||0),0):null;
+  let summ='',body='';
+  if(c){
+    summ=`雨 ${c.rain!=null?Math.round(c.rain):'—'}mm ・ 日照 ${c.sun!=null?Math.round(c.sun):'—'}h`;
+    body=`<div class="dash-clim-row" style="margin-top:4px"><div class="dash-clim-item"><div class="dash-clim-val">${c.rain!=null?Math.round(c.rain):'—'}<span class="dash-clim-unit">mm</span></div><div class="dash-clim-label">今月の雨量</div></div><div class="dash-clim-item"><div class="dash-clim-val">${c.sun!=null?Math.round(c.sun):'—'}<span class="dash-clim-unit">h</span></div><div class="dash-clim-label">今月の日照</div></div>${total!=null?`<div class="dash-clim-item"><div class="dash-clim-val">${Math.round(total).toLocaleString()}<span class="dash-clim-unit">kg</span></div><div class="dash-clim-label">収穫合計</div></div>`:''}</div>`;
+  }else{
+    summ='未取り込み';
+    body=`<div class="dash-clim-fetch" onclick="dashFetchClimate()">📡 今月の雨量・日照をとりこむ</div>${total!=null?`<div style="font-size:12px;color:var(--bark);margin-top:6px">収穫合計 ${Math.round(total).toLocaleString()}kg</div>`:''}`;
+  }
+  climEl.innerHTML=`<details><summary>☔ 今月の天気<span style="font-size:11px;color:var(--text-muted)">${summ}</span></summary><div class="more-body">${body}</div></details>`;
+}
+
+// ① 今日の天気（小さなタイル）＋4日分の予報
 function renderDashWeather(){
   const el=document.getElementById('dash-weather');if(!el)return;
+  const wk=document.getElementById('dash-weather-week');
   const todayStr=new Date().toISOString().split('T')[0];
   const keys=Object.keys(forecastCache).sort().filter(d=>d>=todayStr).slice(0,5);
   if(!keys.length){
-    el.innerHTML=`<div class="section"><div class="dash-card"><div class="dash-weather-empty" onclick="dashLoadWeather()">📡 天気予報をよみこむ（圃場のGPSから）</div></div></div>`;
-    // 自動でも一度試す
+    el.innerHTML=`<div class="home-wx" onclick="dashLoadWeather()"><div class="home-wx-emoji">📡</div><div class="home-wx-temp">予報を<br>よみこむ</div></div>`;
+    if(wk)wk.innerHTML='';
     dashLoadWeather(true);
     return;
   }
   const days=['日','月','火','水','木','金','土'];
-  const today=forecastCache[keys[0]];
-  el.innerHTML=`<div class="section"><div class="dash-card dash-weather-card">
-    <div class="dash-weather-today">
-      <div class="dash-weather-emoji">${condEmoji(today)}</div>
-      <div class="dash-weather-today-info">
-        <div class="dash-weather-cond">${today.cond||''}</div>
-        <div class="dash-weather-temp"><span class="dash-temp-hi">${today.tmax!=null?Math.round(today.tmax)+'°':'—'}</span> / <span class="dash-temp-lo">${today.tmin!=null?Math.round(today.tmin)+'°':'—'}</span>${today.rain!=null&&today.rain>=1?` ・ 雨${Math.round(today.rain)}mm`:''}</div>
-      </div>
-    </div>
-    <div class="dash-weather-week">
-      ${keys.slice(1).map(ds=>{const w=forecastCache[ds];const d=new Date(ds+'T00:00:00');const heavy=w.rain!=null&&w.rain>=10;return `<div class="dash-week-day ${heavy?'rain-warn':''}"><div class="dash-week-dow">${days[d.getDay()]}</div><div class="dash-week-emoji">${condEmoji(w)}</div><div class="dash-week-temp">${w.tmax!=null?Math.round(w.tmax):'—'}°</div>${w.rain!=null&&w.rain>=1?`<div class="dash-week-rain">${Math.round(w.rain)}</div>`:'<div class="dash-week-rain">　</div>'}</div>`;}).join('')}
-    </div>
-    <div class="dash-weather-src">📍 余川の予報</div>
-  </div></div>`;
+  const t=forecastCache[keys[0]];
+  el.innerHTML=`<div class="home-wx" onclick="forecastFetchedAt=0;dashLoadWeather();openWeatherDetail(null,true)" title="📍 余川の予報（押すと更新）">
+    <div class="home-wx-emoji">${condEmoji(t)}</div>
+    <div class="home-wx-temp"><span class="dash-temp-hi">${t.tmax!=null?Math.round(t.tmax)+'°':'—'}</span>/<span class="dash-temp-lo">${t.tmin!=null?Math.round(t.tmin)+'°':'—'}</span></div>
+    <div class="home-wx-rain">${t.rain!=null&&t.rain>=1?`雨${Math.round(t.rain)}mm`:escH(t.cond||'')}</div>
+  </div>`;
+  if(wk)wk.innerHTML=`<div class="home-week">${keys.slice(1).map(ds=>{const w=forecastCache[ds];const d=new Date(ds+'T00:00:00');const heavy=w.rain!=null&&w.rain>=10;return `<div class="dash-week-day ${heavy?'rain-warn':''}"><div class="dash-week-dow">${days[d.getDay()]}</div><div class="dash-week-emoji">${condEmoji(w)}</div><div class="dash-week-temp">${w.tmax!=null?Math.round(w.tmax):'—'}°</div><div class="dash-week-rain">${w.rain!=null&&w.rain>=1?Math.round(w.rain)+'mm':'　'}</div></div>`;}).join('')}</div>`;
 }
+
+// ── 今日の天気（1時間ごとの予報＋雨雲レーダー） ──
+// 予報：Open-Meteo（1時間ごと）。レーダー：気象庁（いま〜約15時間先の予測）。地図：OpenStreetMap。
+let wxDetailField=null, wxMap=null, wxRadarLayers=[], wxRadarFrames=[], wxRadarIdx=0, wxRadarTimer=null, wxMarker=null;
+function loadLeaflet(){
+  if(window.L)return Promise.resolve();
+  return new Promise((res,rej)=>{
+    const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);
+    const s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=()=>res();s.onerror=()=>rej(new Error('地図を読み込めませんでした'));document.head.appendChild(s);
+  });
+}
+// ホームの「今日」に、1時間ごとの予報と雨雲レーダーを出す。
+// fieldId：圃場を切り替えるとき。force：今日の天気タイルを押したとき（読み直す）。
+// ふだんは、予報は10分・レーダーは5分のあいだ読み直さない（ホームに戻るたびに通信しないように）。
+let wxHourlyAt=0, wxHourlyFor='', wxRadarAt=0, wxRadarFor='';
+async function openWeatherDetail(fieldId, force){
+  const fields=(await dbGetAll('fields')).filter(f=>f.lat!=null&&f.lng!=null);
+  const wrap=document.querySelector('.home-wx-detail');
+  if(!fields.length){if(wrap)wrap.style.display='none';return;}
+  if(wrap)wrap.style.display='';
+  const prev=wxDetailField&&fields.find(f=>f.id===wxDetailField.id);
+  wxDetailField=fields.find(f=>f.id===fieldId)||prev||fields.find(f=>f.id==='f_yokawa')||fields[0];
+  document.getElementById('wx-field-chips').innerHTML=fields.length>1?fields.map(f=>`<button class="plot-multi-chip ${f.id===wxDetailField.id?'active':''}" onclick="openWeatherDetail('${f.id}')">${escH(f.name)}</button>`).join(''):'';
+  document.getElementById('wx-jma-link').href=`https://www.jma.go.jp/bosai/nowc/#zoom:11/lat:${wxDetailField.lat}/lon:${wxDetailField.lng}/colordepth:normal/elements:hrpns`;
+  const fid=wxDetailField.id;
+  if(force||wxHourlyFor!==fid||Date.now()-wxHourlyAt>10*60*1000)renderHourly();
+  if(force||wxRadarFor!==fid||Date.now()-wxRadarAt>5*60*1000||!wxRadarLayers.length)renderRadar();
+  else if(wxMap){setTimeout(()=>{wxMap.invalidateSize();buildRadarTicks();},50);}
+}
+// 1時間ごとの予報（今の時刻から24時間）
+async function renderHourly(){
+  const el=document.getElementById('wx-hourly');
+  if(!el.innerHTML.trim())el.innerHTML='<div class="loading-dots"><span></span><span></span><span></span></div>';
+  const f=wxDetailField;
+  wxHourlyAt=Date.now();wxHourlyFor=f.id;
+  try{
+    const h='temperature_2m,precipitation,precipitation_probability,weather_code,wind_speed_10m';
+    const res=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${f.lat}&longitude=${f.lng}&hourly=${h}&wind_speed_unit=ms&timezone=Asia%2FTokyo&forecast_days=2`);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const j=await res.json();const H=j.hourly;
+    // 現地時刻の「今の時」から
+    const now=new Date();const pad=n=>String(n).padStart(2,'0');
+    const nowKey=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:00`;
+    let start=H.time.indexOf(nowKey);if(start<0)start=0;
+    const idx=[...Array(24).keys()].map(i=>start+i).filter(i=>i<H.time.length);
+    const maxRain=Math.max(2,...idx.map(i=>H.precipitation[i]||0));
+    // ひとこと：この先の雨と風
+    const rainHours=idx.filter(i=>(H.precipitation[i]||0)>=0.5);
+    const firstRain=rainHours[0];
+    const windy=idx.slice(0,12).filter(i=>(H.wind_speed_10m[i]||0)>=5);
+    let note=firstRain!=null?`☔ ${+H.time[firstRain].slice(11,13)}時ごろから雨の予報`:'☀️ この先24時間、まとまった雨はなさそう';
+    if(windy.length)note+=` ・ 💨 ${+H.time[windy[0]].slice(11,13)}時ごろ風が強め（${Math.round(H.wind_speed_10m[windy[0]])}m/s）`;
+    el.innerHTML=`<div class="wx-note">${note}</div>
+      <div class="wx-hours">${idx.map(i=>{
+        const hr=+H.time[i].slice(11,13);const r=H.precipitation[i]||0;const p=H.precipitation_probability?H.precipitation_probability[i]:null;const w=H.wind_speed_10m[i];
+        const newDay=hr===0&&i!==idx[0];
+        return `<div class="wx-hour ${newDay?'newday':''} ${i===idx[0]?'now':''}">
+          <div class="wx-h-time">${i===idx[0]?'いま':hr+'時'}</div>
+          <div class="wx-h-emoji">${weatherInfo(H.weather_code[i]).e}</div>
+          <div class="wx-h-temp">${Math.round(H.temperature_2m[i])}°</div>
+          <div class="wx-h-bar"><div style="height:${Math.round(Math.min(r,maxRain)/maxRain*100)}%"></div></div>
+          <div class="wx-h-rain">${r>=0.1?(r<10?r.toFixed(1):Math.round(r)):''}</div>
+          <div class="wx-h-prob">${p!=null?p+'%':''}</div>
+          <div class="wx-h-wind ${w>=5?'strong':''}">${w!=null?Math.round(w):''}</div>
+        </div>`;}).join('')}</div>
+      <div class="wx-h-legend">上から：時刻・天気・気温・雨量(mm)・降水確率・風速(m/s)</div>`;
+  }catch(e){
+    el.innerHTML=`<div class="wx-note">予報を取得できませんでした（${escH(e.message)}）。<span class="section-link" onclick="renderHourly()">もう一度</span></div>`;
+  }
+}
+// 雨雲レーダー（気象庁）：いま → 1時間先までは10分ごと（降水ナウキャスト）→ その先は1時間ごと（降水短時間予報）
+const JMA_TILE='https://www.jma.go.jp/bosai/jmatile/data';
+function jmaTime(s){return new Date(Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8),+s.slice(8,10),+s.slice(10,12)));}
+async function jmaRadarFrames(){
+  const get=async u=>{const r=await fetch(u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json();};
+  const [n1,n2,rs]=await Promise.all([get(`${JMA_TILE}/nowc/targetTimes_N1.json`),get(`${JMA_TILE}/nowc/targetTimes_N2.json`),get(`${JMA_TILE}/rasrf/targetTimes.json`).catch(()=>[])]);
+  const frames=[];
+  // いま（最新の実況）
+  const now=n1.slice().sort((a,b)=>b.validtime.localeCompare(a.validtime))[0];
+  if(now)frames.push({t:now.validtime,url:`${JMA_TILE}/nowc/${now.basetime}/none/${now.validtime}/surf/hrpns/{z}/{x}/{y}.png`,zmax:10,now:true});
+  // 1時間先まで（10分ごと）
+  n2.slice().sort((a,b)=>a.validtime.localeCompare(b.validtime)).forEach(x=>{
+    if(jmaTime(x.validtime).getUTCMinutes()%10!==(jmaTime(now?now.validtime:x.validtime).getUTCMinutes()%10))return;
+    frames.push({t:x.validtime,url:`${JMA_TILE}/nowc/${x.basetime}/none/${x.validtime}/surf/hrpns/{z}/{x}/{y}.png`,zmax:10});
+  });
+  // その先（1時間ごと）：速報版（6時間先まで）→ 通常版（15時間先まで）の順に、新しい予報を使う
+  const fc=rs.filter(x=>x.validtime>x.basetime&&x.elements&&x.elements.includes('rasrf'));
+  const latestOf=m=>{const g=fc.filter(x=>x.member===m);const bt=g.map(x=>x.basetime).sort().pop();return g.filter(x=>x.basetime===bt).sort((a,b)=>a.validtime.localeCompare(b.validtime));};
+  let lastT=frames.length?frames[frames.length-1].t:'';
+  for(const m of ['immed','none']){
+    latestOf(m).forEach(x=>{
+      if(x.validtime<=lastT)return;
+      frames.push({t:x.validtime,url:`${JMA_TILE}/rasrf/${x.basetime}/${x.member}/${x.validtime}/surf/rasrf/{z}/{x}/{y}.png`,zmax:8});
+      lastT=x.validtime;
+    });
+  }
+  return frames;
+}
+async function renderRadar(){
+  const box=document.getElementById('wx-radar-msg');if(!wxRadarLayers.length)box.textContent='レーダーを読み込み中…';
+  const f=wxDetailField;
+  wxRadarAt=Date.now();wxRadarFor=f.id;
+  try{
+    await loadLeaflet();
+    if(!wxMap){
+      // 気象庁の雨雲タイルは偶数の拡大率（4・6・8・10）だけなので、地図も偶数で止める
+      wxMap=L.map('wx-radar-map',{zoomControl:true,attributionControl:true,zoomSnap:2,zoomDelta:2,minZoom:4,maxZoom:12}).setView([f.lat,f.lng],8);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribution:'© OpenStreetMap'}).addTo(wxMap);
+    }else{wxMap.setView([f.lat,f.lng],wxMap.getZoom());}
+    if(wxMarker)wxMarker.remove();
+    wxMarker=L.circleMarker([f.lat,f.lng],{radius:6,color:'#7A4B52',weight:2,fillColor:'#FBF9F3',fillOpacity:1}).addTo(wxMap).bindTooltip(f.name,{permanent:true,direction:'right',offset:[6,0]});
+    setTimeout(()=>wxMap.invalidateSize(),350);
+    const frames=await jmaRadarFrames();
+    if(!frames.length)throw new Error('データがありません');
+    wxRadarLayers.forEach(l=>l.remove());
+    wxRadarFrames=frames;
+    wxRadarLayers=frames.map(fr=>L.tileLayer(fr.url,{opacity:0,maxNativeZoom:fr.zmax,maxZoom:12,attribution:'雨雲：気象庁'}).addTo(wxMap));
+    document.getElementById('wx-radar-slider').max=frames.length-1;buildRadarTicks();
+    showRadarFrame(0);
+    box.textContent='';
+    wxRadarPlay(true,true);  // 開いたら一度だけ先まで流して「いま」に戻る
+  }catch(e){
+    wxRadarAt=0;
+    box.innerHTML=`レーダーを表示できませんでした（${escH(e.message)}）。「気象庁で大きく見る」から見られます。`;
+  }
+}
+function showRadarFrame(i){
+  if(!wxRadarLayers.length)return;
+  wxRadarIdx=(i+wxRadarLayers.length)%wxRadarLayers.length;
+  wxRadarLayers.forEach((l,k)=>l.setOpacity(k===wxRadarIdx?0.75:0));
+  const fr=wxRadarFrames[wxRadarIdx];const d=jmaTime(fr.t);
+  const base=jmaTime(wxRadarFrames[0].t);const mins=Math.round((d-base)/60000);
+  const ahead=fr.now?'いま':mins<60?`${mins}分後`:`${Math.round(mins/60)}時間後`;
+  document.getElementById('wx-radar-time').textContent=`${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}（${ahead}）`;
+  document.getElementById('wx-radar-slider').value=wxRadarIdx;document.querySelectorAll('#wx-radar-ticks .wx-tick-lbl').forEach(el=>el.classList.toggle('on',+el.dataset.i===wxRadarIdx));
+}
+// once：最後のコマまで流したら「いま」に戻って止める（ホームを開いたときの自動再生）
+function wxRadarPlay(forceOn, once){
+  const btn=document.getElementById('wx-radar-play');
+  const stop=()=>{clearInterval(wxRadarTimer);wxRadarTimer=null;btn.textContent='▶';};
+  if(wxRadarTimer&&!forceOn){stop();return;}
+  clearInterval(wxRadarTimer);
+  btn.textContent='❚❚';
+  wxRadarTimer=setInterval(()=>{
+    // ホーム以外を見ているあいだは止める
+    if(document.getElementById('screen-dashboard').classList.contains('hidden')){stop();return;}
+    if(once&&wxRadarIdx>=wxRadarLayers.length-1){stop();showRadarFrame(0);return;}
+    showRadarFrame(wxRadarIdx+1);
+  },700);
+}
+function wxRadarSeek(v){if(wxRadarTimer)wxRadarPlay();showRadarFrame(+v);} /* スライダーの目盛り：コマごとに小さな線、ちょうどの時刻（と「いま」）に押せるラベル。重ならないように間引く */ function buildRadarTicks(){const box=document.getElementById('wx-radar-ticks');if(!box)return;const n=wxRadarFrames.length;if(n<2){box.innerHTML='';return;}const w=box.clientWidth||240;let lastX=-99;box.innerHTML=wxRadarFrames.map((fr,i)=>{const pct=i/(n-1)*100;const d=jmaTime(fr.t);const x=pct/100*w;let lbl='';if(fr.now)lbl='いま';else if(d.getMinutes()===0)lbl=d.getHours()+'時';let html=`<i class="wx-tick" style="left:${pct}%"></i>`;if(lbl&&(fr.now||x-lastX>=34)){lastX=x;html+=`<span class="wx-tick-lbl ${i===wxRadarIdx?'on':''}" data-i="${i}" style="left:${pct}%" onclick="wxRadarSeek(${i})">${lbl}</span>`;}return html;}).join('');}
+
 async function dashLoadWeather(silent){
   try{
     const updated=await fetchSprayForecast();
@@ -2372,16 +3195,124 @@ async function renderFields(){
   el.innerHTML=fields.map(f=>{const fps=plots.filter(p=>p.field_id===f.id);
     const vset=[...new Set(fps.flatMap(p=>p.varieties||[]))];
     const chips=vset.map(v=>`<span class="plot-chip" style="${varietyStyle(v)}">${v}</span>`).join('');
-    return `<div class="card card-tap" onclick="openFieldDetail('${f.id}')"><div class="field-card-inner"><div class="field-name">${f.name}</div><div class="field-sub">${fps.length} 区画 ・ ${vset.length} 品種</div><div class="plot-chips">${chips||'<span style="font-size:13px;color:var(--text-muted)">区画はまだありません</span>'}</div></div><div class="field-footer"><span class="field-stat-mini">区画 <strong>${fps.length}</strong></span><span class="field-stat-mini">${f.lat?'📍 GPS登録済':'GPS未登録'}</span><span style="font-size:12px;color:var(--bark)">詳しく →</span></div></div>`;}).join('')+dataMgmt;
+    return `<div class="card card-tap" onclick="openFieldDetail('${f.id}')"><div class="field-card-inner"><div class="field-name">${f.name}</div><div class="field-sub">${fps.length} 区画 ・ ${vset.length} 品種</div><div class="plot-chips">${chips||'<span style="font-size:13px;color:var(--text-muted)">区画はまだありません</span>'}</div></div><div class="field-footer"><span class="field-stat-mini">区画 <strong>${fps.length}</strong></span><span class="field-stat-mini">${f.lat?'📍 GPS登録済':'GPS未登録'}</span><span style="font-size:12px;color:var(--bark)">詳しく・直す →</span></div></div>`;}).join('')
+    +`<div class="more-item" style="margin-top:4px" onclick="openVarietyManager()"><span class="more-icon">🍇</span><span class="more-text"><b>品種の登録</b><small>${VARIETIES.length-2}品種 ・ 新しい品種を加える</small></span><span class="more-go">›</span></div>`
+    +dataMgmt;
+}
+
+// ── 区画を直す・加える ──
+let peState={plotId:null,fieldId:null,varieties:[]};
+function renderPeVarietyPick(){
+  document.getElementById('pe-variety-pick').innerHTML=VARIETIES.filter(v=>v.name!=='未定').map(v=>{
+    const on=peState.varieties.includes(v.name);
+    return `<button type="button" class="vp-chip ${on?'active':''}" onclick="togglePeVariety('${v.name.replace(/'/g,"\\'")}')">${escH(v.name)}</button>`;
+  }).join('');
+}
+function togglePeVariety(v){const i=peState.varieties.indexOf(v);if(i>=0)peState.varieties.splice(i,1);else peState.varieties.push(v);renderPeVarietyPick();}
+async function addVarietyFromPlot(){
+  const inp=document.getElementById('pe-newv');const n=await registerVariety(inp.value);if(!n)return;
+  if(!peState.varieties.includes(n))peState.varieties.push(n);inp.value='';renderPeVarietyPick();
+}
+async function openPlotEdit(plotId,fieldId){
+  const plots=await dbGetAll('plots');const p=plotId?plots.find(x=>x.id===plotId):null;
+  peState={plotId:p?p.id:null,fieldId:p?p.field_id:fieldId,varieties:p?(p.varieties||[]).filter(v=>v!=='未定'):[]};
+  const fields=await dbGetAll('fields');const f=fields.find(x=>x.id===peState.fieldId);
+  document.getElementById('pe-title').textContent=p?`${f?f.name+' ':''}${p.name} を直す`:`${f?f.name+' に':''}区画を加える`;
+  document.getElementById('pe-name').value=p?p.name:'';
+  document.getElementById('pe-area').value=p&&p.area!=null?p.area:'';
+  document.getElementById('pe-trees').value=p&&p.tree_count!=null?p.tree_count:'';
+  document.getElementById('pe-age').value=p&&p.tree_age!=null?p.tree_age:'';
+  document.getElementById('pe-rootstock').value=p?p.rootstock||'':'';
+  document.getElementById('pe-memo').value=p?p.memo||'':'';
+  document.getElementById('pe-newv').value='';
+  document.getElementById('pe-del').style.display=p?'':'none';
+  renderPeVarietyPick();
+  openModalNoFill('modal-plot-edit');
+}
+async function savePlotEdit(){
+  const name=document.getElementById('pe-name').value.trim();
+  if(!name){showToast('区画名を入れてください');return;}
+  const plots=await dbGetAll('plots');
+  if(plots.some(x=>x.field_id===peState.fieldId&&x.name===name&&x.id!==peState.plotId)){showToast(`「${name}」はこの圃場にもうあります`);return;}
+  const old=peState.plotId?plots.find(x=>x.id===peState.plotId):null;
+  const num=(id,f)=>{const v=document.getElementById(id).value;return v===''?null:f(v);};
+  const p={...(old||{id:uid(),field_id:peState.fieldId}),name,
+    varieties:peState.varieties.length?peState.varieties.slice():['未定'],
+    area:num('pe-area',parseFloat),tree_count:num('pe-trees',v=>parseInt(v)),tree_age:num('pe-age',v=>parseInt(v)),
+    rootstock:document.getElementById('pe-rootstock').value.trim(),memo:document.getElementById('pe-memo').value.trim()};
+  await dbPut('plots',p);
+  closeModal('modal-plot-edit');showToast(old?'区画を直しました':'区画を加えました');
+  openFieldDetail(peState.fieldId);
+}
+async function deletePlotEdit(){
+  const id=peState.plotId;if(!id)return;
+  const [works,spray,harvest]=await Promise.all([dbGetAll('work_records'),dbGetAll('spray'),dbGetAll('harvest')]);
+  const n=works.filter(w=>w.plot_id===id).length+spray.filter(s=>s.plot_id===id||(s.plot_ids||[]).includes(id)).length+harvest.filter(h=>h.plot_id===id).length;
+  if(n){showToast(`この区画には記録が${n}件あるので消せません。名前を直すか、記録を先に消してください`);return;}
+  if(!confirm('この区画を消します。もとに戻せません。よろしいですか？'))return;
+  await dbDelete('plots',id);
+  closeModal('modal-plot-edit');showToast('区画を消しました');openFieldDetail(peState.fieldId);
+}
+
+// ── 圃場名・場所を直す ──
+let feFieldId=null;
+async function openFieldEdit(fid){
+  const f=(await dbGetAll('fields')).find(x=>x.id===fid);if(!f)return;feFieldId=fid;
+  document.getElementById('fe-name').value=f.name||'';
+  document.getElementById('fe-lat').value=f.lat??'';document.getElementById('fe-lng').value=f.lng??'';
+  document.getElementById('fe-memo').value=f.memo||'';
+  openModalNoFill('modal-field-edit');
+}
+function feUseHere(){
+  if(!navigator.geolocation){showToast('この端末では場所をとれません');return;}
+  showToast('場所をとっています…');
+  navigator.geolocation.getCurrentPosition(pos=>{
+    document.getElementById('fe-lat').value=pos.coords.latitude.toFixed(5);
+    document.getElementById('fe-lng').value=pos.coords.longitude.toFixed(5);
+    showToast('いまいる場所を入れました');
+  },()=>showToast('場所をとれませんでした（位置情報の許可をたしかめてください）'),{enableHighAccuracy:true,timeout:15000});
+}
+async function saveFieldEdit(){
+  const fields=await dbGetAll('fields');const f=fields.find(x=>x.id===feFieldId);if(!f)return;
+  const name=document.getElementById('fe-name').value.trim();
+  if(!name){showToast('圃場名を入れてください');return;}
+  if(fields.some(x=>x.name===name&&x.id!==f.id)){showToast(`「${name}」という圃場はもうあります`);return;}
+  const lat=parseFloat(document.getElementById('fe-lat').value),lng=parseFloat(document.getElementById('fe-lng').value);
+  if((isNaN(lat))!==(isNaN(lng))){showToast('緯度と経度は両方入れてください');return;}
+  await dbPut('fields',{...f,name,lat:isNaN(lat)?null:lat,lng:isNaN(lng)?null:lng,memo:document.getElementById('fe-memo').value.trim()});
+  closeModal('modal-field-edit');showToast('圃場を直しました');
+  forecastFetchedAt=0;wxHourlyAt=0;wxRadarAt=0; // 場所が変わったら天気を取りなおす
+  openFieldDetail(f.id);
+}
+
+// ── 品種の登録 ──
+async function openVarietyManager(){await renderVarietyManager();openModalNoFill('modal-varieties');}
+async function renderVarietyManager(){
+  const plots=await dbGetAll('plots');
+  const use=v=>plots.filter(p=>(p.varieties||[]).includes(v)).length;
+  const row=(v,canDel)=>{const n=use(v.name);return `<div class="vm-row"><span class="plot-chip" style="${varietyStyle(v.name)}">${escH(v.name)}</span><span class="vm-use">${n?`${n}区画`:'まだ区画なし'}</span>${canDel?(n?'<span class="vm-use" style="flex:0;white-space:nowrap">使用中</span>':`<button class="vm-del" onclick="removeCustomVariety('${v.name.replace(/'/g,"\\'")}')">消す</button>`):''}</div>`;};
+  const mine=customVarieties.map(v=>row(v,true)).join('');
+  const base=VARIETIES.filter(v=>BUILTIN_VARIETY_NAMES.includes(v.name)&&v.name!=='未定'&&v.name!=='その他').map(v=>row(v,false)).join('');
+  document.getElementById('vm-list').innerHTML=(mine?`<div class="vm-sec">自分で登録した品種</div>${mine}`:'')+`<div class="vm-sec">はじめから入っている品種</div>${base}`;
+}
+async function addVarietyFromManager(){const inp=document.getElementById('vm-new');const n=await registerVariety(inp.value);if(n){inp.value='';renderVarietyManager();if(currentTab==='fields')renderFields();}}
+async function removeCustomVariety(name){
+  if(!confirm(`「${name}」を品種から消します。よろしいですか？`))return;
+  customVarieties=customVarieties.filter(v=>v.name!==name);
+  const i=VARIETIES.findIndex(v=>v.name===name);if(i>=0)VARIETIES.splice(i,1);delete VMAP[name];
+  await dbPut('meta',{id:'customVarieties',list:customVarieties});
+  showToast(`「${name}」を消しました`);renderVarietyManager();if(currentTab==='fields')renderFields();
 }
 
 async function openFieldDetail(fid){
   const [fields,plots,works,trellis]=await Promise.all([dbGetAll('fields'),dbGetAll('plots'),dbGetAll('work_records'),dbGetAll('trellis')]);
   const field=fields.find(f=>f.id===fid);if(!field)return;const fps=plots.filter(p=>p.field_id===fid),tMap={};
   for(const t of trellis){if(!tMap[t.plot_id]||tMap[t.plot_id].work_date<t.work_date)tMap[t.plot_id]=t;}
-  const rows=fps.map(p=>{const tp=tMap[p.id]?.progress_pct??null,c=tp===null?'var(--line)':barColor(tp),pw=works.filter(w=>w.plot_id===p.id).length,vchips=(p.varieties||[]).map(v=>`<span class="plot-chip" style="${varietyStyle(v)};font-size:10px">${v}</span>`).join(' ');return `<div class="card" style="margin-bottom:12px"><div style="padding:16px 18px"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="flex:1;min-width:0"><div class="mincho" style="font-size:18px;font-weight:600;color:var(--vine);letter-spacing:.05em">${p.name}</div><div class="plot-chips" style="margin-top:7px">${vchips}</div></div>${tp!==null?`<div style="text-align:right;flex-shrink:0;margin-left:10px"><div class="mincho" style="font-size:22px;font-weight:600;color:${c}">${tp}%</div><div style="font-size:11px;color:var(--text-muted)">誘引の進み</div></div>`:''}</div>${tp!==null?`<div style="margin-top:10px;height:5px;background:var(--paper);border-radius:3px;overflow:hidden"><div style="height:100%;width:${tp}%;background:${c};border-radius:3px"></div></div>`:''}<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px">${[['面積(a)',p.area],['本数',p.tree_count],['樹齢',p.tree_age],['作業',pw]].map(x=>`<div style="text-align:center"><div class="mincho" style="font-size:17px;font-weight:600;color:var(--vine)">${x[1]??'—'}</div><div style="font-size:10px;color:var(--text-muted);margin-top:2px">${x[0]}</div></div>`).join('')}</div>${p.rootstock?`<div style="margin-top:10px;font-size:12px;color:var(--text-muted)">台木 ・ ${p.rootstock}</div>`:''}</div></div>`;}).join('');
-  document.getElementById('field-detail-content').innerHTML=`<div style="background:var(--cream);border-bottom:1px solid var(--line);padding:26px 22px 22px;position:relative"><div class="hero-eyebrow">Field</div><div class="mincho" style="font-size:28px;font-weight:600;color:var(--vine);letter-spacing:.08em">${field.name}</div><div style="font-size:12px;color:var(--text-muted);margin-top:4px;letter-spacing:.05em">${fps.length} 区画${field.lat?' ・ 📍 '+field.lat.toFixed(4)+', '+field.lng.toFixed(4):''}</div></div><div style="padding:18px"><div style="font-size:11px;font-weight:700;color:var(--bark);margin-bottom:12px;letter-spacing:.12em">区画一覧</div>${rows||'<div class="empty-state"><div class="empty-icon">📦</div><div class="empty-text">区画はまだありません</div></div>'}</div>`;
-  pushScreen('screen-field-detail',field.name);
+  const rows=fps.map(p=>{const tp=tMap[p.id]?.progress_pct??null,c=tp===null?'var(--line)':barColor(tp),pw=works.filter(w=>w.plot_id===p.id).length,vchips=(p.varieties||[]).map(v=>`<span class="plot-chip" style="${varietyStyle(v)};font-size:10px">${v}</span>`).join(' ');return `<div class="card card-tap" style="margin-bottom:12px" onclick="openPlotEdit('${p.id}')"><div style="padding:16px 18px"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="flex:1;min-width:0"><div class="mincho" style="font-size:18px;font-weight:600;color:var(--vine);letter-spacing:.05em">${p.name}</div><div class="plot-chips" style="margin-top:7px">${vchips}</div></div>${tp!==null?`<div style="text-align:right;flex-shrink:0;margin-left:10px"><div class="mincho" style="font-size:22px;font-weight:600;color:${c}">${tp}%</div><div style="font-size:11px;color:var(--text-muted)">誘引の進み</div></div>`:''}</div>${tp!==null?`<div style="margin-top:10px;height:5px;background:var(--paper);border-radius:3px;overflow:hidden"><div style="height:100%;width:${tp}%;background:${c};border-radius:3px"></div></div>`:''}<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px">${[['面積(a)',p.area],['本数',p.tree_count],['樹齢',p.tree_age],['作業',pw]].map(x=>`<div style="text-align:center"><div class="mincho" style="font-size:17px;font-weight:600;color:var(--vine)">${x[1]??'—'}</div><div style="font-size:10px;color:var(--text-muted);margin-top:2px">${x[0]}</div></div>`).join('')}</div>${p.rootstock?`<div style="margin-top:10px;font-size:12px;color:var(--text-muted)">台木 ・ ${p.rootstock}</div>`:''}${p.memo?`<div style="margin-top:6px;font-size:12px;color:var(--bark)">📝 ${escH(p.memo)}</div>`:''}<div class="plot-edit-hint">✎ 品種・面積などを直す ›</div></div></div>`;}).join('');
+  document.getElementById('field-detail-content').innerHTML=`<div style="background:var(--cream);border-bottom:1px solid var(--line);padding:26px 22px 22px;position:relative"><div class="hero-eyebrow">Field</div><div class="mincho" style="font-size:28px;font-weight:600;color:var(--vine);letter-spacing:.08em">${field.name}</div><div style="font-size:12px;color:var(--text-muted);margin-top:4px;letter-spacing:.05em">${fps.length} 区画${field.lat?' ・ 📍 '+field.lat.toFixed(4)+', '+field.lng.toFixed(4):' ・ 場所は未登録'}</div>${field.memo?`<div style="font-size:12px;color:var(--bark);margin-top:6px">📝 ${escH(field.memo)}</div>`:''}<div class="fd-actions"><button class="fd-btn main" onclick="openPlotEdit(null,'${field.id}')">＋ 区画を加える</button><button class="fd-btn" onclick="openFieldEdit('${field.id}')">✎ 圃場名・場所</button><button class="fd-btn" onclick="openVarietyManager()">🍇 品種の登録</button></div></div><div style="padding:18px"><div style="font-size:11px;font-weight:700;color:var(--bark);margin-bottom:12px;letter-spacing:.12em">区画一覧</div>${rows||'<div class="empty-state"><div class="empty-icon">📦</div><div class="empty-text">区画はまだありません</div></div>'}</div>`;
+  // すでに圃場の画面を開いているとき（直したあとの描きなおし）は、戻る履歴をふやさない
+  if(!document.getElementById('screen-field-detail').classList.contains('hidden'))document.getElementById('header-title').textContent=field.name;
+  else pushScreen('screen-field-detail',field.name);
 }
 
 const WORK_FILTER={field:'', type:'', period:'all', keyword:''};
@@ -3424,7 +4355,23 @@ async function loadCmpCache(){try{const all=await dbGetAll('meta');const c=all.f
 // ── 日報からの取り込み ──
 let importParsedDays=null; // [{date, weather, rows:[...]}, ...] 複数日対応
 
-function openImport(){document.getElementById('import-text').value='';document.getElementById('import-preview').innerHTML='';impEditKey=null;dayEditKey=null;impGroupMap={};openModal('modal-import');}
+function openImport(){closeModal('modal-quick');document.getElementById('import-text').value='';document.getElementById('import-preview').innerHTML='';const tb=document.getElementById('import-text-box');if(tb)tb.open=false;impEditKey=null;dayEditKey=null;impGroupMap={};openModal('modal-import');}
+// 📋ボタン：クリップボードの日報をそのまま読み取る（使えない環境では、欄を開いて長押しで貼ってもらう）
+async function pasteImportFromClipboard(){
+  const ta=document.getElementById('import-text');
+  try{
+    const text=await navigator.clipboard.readText();
+    if(!text||!text.trim()){showToast('コピーされた文章がありません');return;}
+    ta.value=text;
+    await parseImport();
+  }catch(e){
+    const tb=document.getElementById('import-text-box');if(tb)tb.open=true;
+    ta.focus();
+    showToast('下の欄を長押しして「貼り付け」してください');
+  }
+}
+let importParseTimer=null;
+function debouncedParseImport(){clearTimeout(importParseTimer);importParseTimer=setTimeout(()=>parseImport(true),400);}
 
 // 全角→半角の数字・記号、区切りの正規化
 function normLine(s){
@@ -3582,10 +4529,11 @@ function parseOneReport(lines, fields, plots){
     const m=normLine(ln).match(/(20\d{2})[.\/\-](\d{1,2})[.\/\-](\d{1,2})/);
     if(m){dateStr=`${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;break;}
   }
+  const dateGuessed=!dateStr;
   if(!dateStr)dateStr=new Date().toISOString().split('T')[0];
   // 天気
-  let weather=null;
-  for(const ln of lines){
+  let weather=null, weatherLine=-1;
+  for(const [li,ln] of lines.entries()){
     const n=normLine(ln);
     const tm=n.match(/(-?\d{1,2})\s*〜\s*(-?\d{1,2})\s*℃?/);
     const hasWord=/(晴|曇|雨|雪|快晴)/.test(n);
@@ -3594,22 +4542,35 @@ function parseOneReport(lines, fields, plots){
       let cond=condM?condM[1]:(hasWord?n.replace(/[\d〜～~℃\s、,].*/,''):null);
       let tmax=null,tmin=null;
       if(tm){tmax=parseInt(tm[1]);tmin=parseInt(tm[2]);if(tmax<tmin){const t=tmax;tmax=tmin;tmin=t;}}
-      if(cond||tmax!=null){weather={code:null,cond:cond||null,tmax,tmin,rain:null,sun:null,manual:true,source:'日報',fetched_at:new Date().toISOString()};break;}
+      if(cond||tmax!=null){weather={code:null,cond:cond||null,tmax,tmin,rain:null,sun:null,manual:true,source:'日報',fetched_at:new Date().toISOString()};weatherLine=li;break;}
     }
   }
-  // 作業
+  // 作業（作業として読めなかった行は others に残して、画面で見せる）
   const ctx={fieldName:null,fieldId:null};
-  let rows=[];
-  for(const ln of lines){rows=rows.concat(parseReportLine(ln, ctx, fields, plots));}
-  return {date:dateStr, weather, rows};
+  let rows=[];const others=[];
+  lines.forEach((ln,li)=>{
+    const got=parseReportLine(ln, ctx, fields, plots);
+    if(got.length){rows=rows.concat(got);return;}
+    const n=normLine(ln).replace(/^[・\-•※*\s]+/,'');
+    if(!n||li===weatherLine||lineHasDate(ln)||/^(農園)?日報$/.test(n))return;
+    others.push(n);
+  });
+  return {date:dateStr, dateGuessed, weather, rows, others};
+}
+// 同じ日・同じ作業・同じ区画（区画なしなら同じ圃場）の記録がもうあるか
+function isImportDup(r, date, works){
+  return works.some(w=>w.work_date===date&&w.work_type===r.workType&&(
+    r.plotId? w.plot_id===r.plotId :
+    (!w.plot_id&&w.field_id===(r.fieldId||null)&&(w.import_plot_name||null)===(r.known?null:(r.plotName||null)))
+  ));
 }
 
 // 行が日付を含むか
 function lineHasDate(ln){return /(20\d{2})[.\/\-](\d{1,2})[.\/\-](\d{1,2})/.test(normLine(ln));}
 
-async function parseImport(){
+async function parseImport(quiet){
   const raw=document.getElementById('import-text').value;
-  if(!raw.trim()){showToast('日報を貼り付けてください');return;}
+  if(!raw.trim()){if(!quiet)showToast('日報を貼り付けてください');document.getElementById('import-preview').innerHTML='';importParsedDays=null;return;}
   const [fields,plots]=await Promise.all([dbGetAll('fields'),dbGetAll('plots')]);
   const lines=raw.split(/\r?\n/);
 
@@ -3634,6 +4595,9 @@ async function parseImport(){
   }else{
     importParsedDays=reports;
   }
+  // 記録ずみの作業に印をつける（週ごとに担当が変わって、同じ日報を重ねて貼ってもダブらないように）
+  const works=await dbGetAll('work_records');
+  importParsedDays.forEach(d=>d.rows.forEach(r=>{r.dup=isImportDup(r,d.date,works);}));
   impEditKey=null;
   renderImportPreview();
 }
@@ -3646,21 +4610,30 @@ async function renderImportPreview(){
     box.innerHTML=`<div class="imp-empty-note">作業を読み取れませんでした。<br>「区画 作業 状態」の形（例：B4、B5 誘引 完了）になっているか確認してください。</div>`;
     return;
   }
-  const [fields,plots]=await Promise.all([dbGetAll('fields'),dbGetAll('plots')]);
-  const totalRows=days.reduce((s,d)=>s+d.rows.length,0);
-  const totalUnknown=days.reduce((s,d)=>s+d.rows.filter(r=>!r.known).length,0);
+  const [fields,plots,works]=await Promise.all([dbGetAll('fields'),dbGetAll('plots'),dbGetAll('work_records')]);
+  // 日付や区画を直したときにも合うよう、毎回「記録ずみ」を見直す
+  days.forEach(d=>d.rows.forEach(r=>{r.dup=isImportDup(r,d.date,works);}));
+  const totalRows=days.reduce((s,d)=>s+d.rows.filter(r=>!r.dup).length,0);
+  const totalDup=days.reduce((s,d)=>s+d.rows.filter(r=>r.dup).length,0);
+  const totalUnknown=days.reduce((s,d)=>s+d.rows.filter(r=>!r.known&&!r.dup).length,0);
 
   let html='';
-  if(days.length>1){
-    html+=`<div class="imp-multiday">📅 ${days.length}日分・あわせて ${totalRows}件 を読み取りました</div>`;
+  // いちばん上に、まとめと記録ボタン（そのまま押せば保存できる）
+  html+=`<div class="imp-summary">
+    <div class="imp-summary-text"><b>${days.length}日分・${totalRows}件</b>を記録します${totalDup?`<br><span>記録ずみの ${totalDup}件 はとばします</span>`:''}</div>
+    ${totalRows?`<button class="save-btn imp-summary-btn" onclick="commitImport()">記録する</button>`:''}
+  </div>`;
+  if(!totalRows){
+    box.innerHTML=html+`<div class="imp-empty-note">この日報の作業は、すべて記録ずみです。</div>`;
+    return;
   }
-  html+=`<div class="imp-edit-hint">同じ圃場・作業はまとめています。区画の×で個別に外せます。タップで日付・天気・作業・状態・区画を直せます。</div>`;
+  html+=`<div class="imp-edit-hint">下は確認用です。まちがいがあれば、行を押すと直せます。区画の×で外せます。</div>`;
   days.forEach((day,di)=>{
     const w=day.weather;
     const d=new Date(day.date+'T00:00:00');
     const dateLabel=`${d.getMonth()+1}月${d.getDate()}日`;
     html+=`<div class="imp-day-block"><div class="imp-head" style="cursor:pointer" onclick="dayEditOpen(${di})">
-      <div class="imp-head-item"><span>日付</span>${dateLabel}</div>
+      <div class="imp-head-item"><span>日付</span>${dateLabel}${day.dateGuessed?' <b style="color:var(--wine)">⚠ 日付が見つからず今日にしました</b>':''}</div>
       ${w?`<div class="imp-head-item"><span>天気</span>${w.cond||'—'}${w.tmax!=null?` ${w.tmax}〜${w.tmin}℃`:''}</div>`:'<div class="imp-head-item"><span>天気</span>読み取れず</div>'}
       <div class="imp-row-edit" style="position:static;opacity:.55">✎</div>
     </div>`;
@@ -3693,6 +4666,7 @@ async function renderImportPreview(){
       // 区画チップ
       const chips=g.items.map(({r,i})=>{
         const label=(r.plotName||'')+(r.variety&&r.variety!==r.plotName?`／${r.variety}`:'');
+        if(r.dup)return `<span class="imp-plot-chip dup" title="記録ずみ">${label} 済</span>`;
         return `<span class="imp-plot-chip ${r.known?'':'unknown'}">${label}<span class="imp-plot-chip-del" onclick="removeImportRow(${di},${i})">×</span></span>`;
       }).join('');
       let editor='';
@@ -3750,12 +4724,16 @@ async function renderImportPreview(){
         ${editor}
       </div>`;
     }).join('');
+    // 作業として読めなかった行（取りこぼしに気づけるように）
+    if(day.others&&day.others.length){
+      html+=`<details class="imp-others"><summary>作業として読めなかった行 ${day.others.length}行</summary><div>${day.others.map(t=>`<div>${escH(t)}</div>`).join('')}<div class="form-hint" style="margin-top:6px">作業名（${WORK_TYPES.slice(0,6).map(t=>t.label).join('・')}など）が入っている行だけを、作業として読み取ります。</div></div></details>`;
+    }
     html+=`</div>`;
   });
   if(totalUnknown){
     html+=`<div class="imp-head-warn" style="margin:10px 0">⚠ 未登録の区画が ${totalUnknown} 件あります。行をタップして区画を選ぶと、ちゃんと結びつきます（このままでも「その他」として取り込めます）</div>`;
   }
-  box.innerHTML=html+`<div class="imp-count">あわせて ${totalRows} 件を取り込みます</div>`+
+  box.innerHTML=html+`<div class="imp-count">あわせて ${totalRows} 件を記録します${totalDup?`（記録ずみ ${totalDup}件 はとばします）`:''}</div>`+
     `<button class="save-btn" onclick="commitImport()" style="margin-top:8px">この内容で記録する</button><div style="height:8px"></div>`;
 }
 
@@ -3860,6 +4838,7 @@ async function commitImport(){
     }
     for(let i=0;i<day.rows.length;i++){
       const r=day.rows[i];
+      if(r.dup)continue; // 記録ずみはとばす
       const rec={id:uid(),field_id:r.fieldId||null,plot_id:r.plotId||null,
         scope:r.scope||(r.plotId?'plot':'field'), variety:r.variety||null,
         work_date:day.date, work_type:r.workType,
@@ -3974,6 +4953,8 @@ async function init(){
     await initDB();
     try{await seedRealData();}catch(e){console.error('seed',e);}
     try{await loadCmpCache();}catch(e){console.error('cmpCache',e);}
+    try{await loadOverdueCfg();}catch(e){console.error('overdueCfg',e);}
+    try{await loadCustomVarieties();}catch(e){console.error('customVarieties',e);}
     try{await loadWorkTemplates();}catch(e){console.error('templates',e);}
     buildWorkTypeGrid();
     const today=new Date().toISOString().split('T')[0];
@@ -3983,7 +4964,7 @@ async function init(){
       const el=document.getElementById('screen-dashboard');
       if(el)el.innerHTML='<div style="padding:40px 24px;text-align:center"><div style="font-size:32px;margin-bottom:12px">🌿</div><div style="font-family:\'Shippori Mincho\',serif;font-size:16px;color:#4A3B2A">読み込みでつまずきました</div><div style="font-size:13px;color:#8a7a68;margin-top:10px;line-height:1.7">下のメニューから各タブは使えます。<br>気になるときはバックアップを書き出してから、ページを再読み込みしてみてください。</div></div>';
     }
-    const fab=document.getElementById('fab-btn');if(fab)fab.style.display='none';
+    const fab=document.getElementById('fab-btn');if(fab)fab.style.display='flex'; // ＋はどの画面でも出す（すぐ記入を開く）
     syncPastWeatherFromArchive(); // 背景で1日1回、過去の天気を実測に自動補正（結果を待たない）
   }catch(e){
     console.error('init',e);
