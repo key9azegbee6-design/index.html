@@ -167,6 +167,26 @@ html,body{height:100%;background:var(--paper);font-family:'Zen Kaku Gothic New',
 .set-vname{font-size:13px;color:var(--vine);font-weight:700;width:42%;}
 .pg-cell{height:34px;line-height:1.15;}
 .pg-ago{display:block;font-size:9.5px;font-weight:400;opacity:.8;}
+.pd-summary{font-size:12.5px;color:var(--bark);margin:0 2px 10px;}
+.pd-field{font-family:'Shippori Mincho',serif;font-size:15px;font-weight:600;color:var(--vine);margin:14px 2px 6px;display:flex;align-items:baseline;gap:8px;}
+.pd-field span{font-family:inherit;font-size:11px;font-weight:400;color:var(--text-muted);}
+.pd-card{padding:0 12px;}
+.pd-row{display:grid;grid-template-columns:1.2fr 1fr .8fr 1fr;gap:6px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line-soft);cursor:pointer;}
+.pd-row:last-child{border-bottom:none;}
+.pd-row b{display:block;font-size:13px;color:var(--vine);}
+.pd-row small{display:block;font-size:10.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pd-name{font-weight:700;font-size:14px;color:var(--vine);min-width:0;}
+.pd-row.late{background:#FBEDED;margin:0 -12px;padding:9px 12px;}
+.pd-row.late .next b{color:#B03A3A;}
+.prog-manual{margin:6px 18px 0;border:1px dashed var(--line);border-radius:var(--radius-sm);}
+.prog-manual>summary{padding:12px 14px;font-size:13px;color:var(--bark);cursor:pointer;}
+.grass-kind-row{flex-wrap:wrap;gap:6px;margin-top:-4px;}
+.pg-side{display:flex;justify-content:center;gap:3px;margin-top:2px;flex-wrap:wrap;}
+.pg-side i{font-style:normal;font-size:9px;font-weight:600;line-height:1.2;padding:0 3px;border-radius:6px;background:rgba(255,255,255,.75);color:#3E4A30;white-space:nowrap;}
+.pg-side i.none{opacity:.45;font-weight:400;background:none;}
+.pg-side i.part{color:#9A6A1E;}
+.pg-r3 .pg-side i.none,.pg-r4 .pg-side i.none{color:#F4F0E8;opacity:.6;}
+.pg-cell:has(.pg-side){height:auto;padding-top:4px;padding-bottom:4px;}
 .pg-cell.pg-late .pg-ago{color:#B03A3A;font-weight:700;opacity:1;}
 .pg-r3 .pg-ago,.pg-r4 .pg-ago{color:#F4F0E8;}
 .pg-cell.pg-r3.pg-late .pg-ago,.pg-cell.pg-r4.pg-late .pg-ago{color:#FFD2D2;}
@@ -427,6 +447,12 @@ html,body{height:100%;background:var(--paper);font-family:'Zen Kaku Gothic New',
 .work-plot-tags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px;}
 .work-plot-tag{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--paper);border:1px solid var(--line);color:var(--vine);}
 .work-merge-count{font-size:10px;color:var(--text-muted);align-self:flex-start;margin-top:3px;white-space:nowrap;}
+.work-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;align-self:flex-start;}
+.work-del{flex-shrink:0;align-self:center;border:1px solid #D9A0A0;background:none;color:#B03A3A;font-family:inherit;font-size:11px;padding:4px 9px;border-radius:14px;cursor:pointer;white-space:nowrap;}
+.work-del.armed{background:#B03A3A;color:#fff;border-color:#B03A3A;font-weight:700;white-space:normal;max-width:120px;text-align:center;}
+.work-day-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 0 8px;}
+.work-del.day{font-size:11.5px;padding:5px 11px;}
+.work-del.day.armed{max-width:none;}
 .edit-plot-picker{display:flex;flex-wrap:wrap;gap:6px;}
 .edit-plot-chip{padding:8px 14px;border:1px solid var(--line);border-radius:18px;background:var(--paper);font-family:inherit;font-size:13px;color:var(--bark);cursor:pointer;transition:all .12s;}
 .edit-plot-chip.active{background:var(--vine);border-color:var(--vine);color:var(--cream);font-weight:700;}
@@ -837,6 +863,7 @@ html,body{height:100%;background:var(--paper);font-family:'Zen Kaku Gothic New',
 
       <div class="wf-step"><span class="wf-num">1</span>作業</div>
       <div class="work-type-grid" id="work-type-grid"></div>
+      <div id="work-grass-kind" class="grass-kind-row" style="display:none"></div>
       <div id="work-spray-fields" style="display:none">
         <div class="form-group"><label class="form-label">薬剤名</label><input class="form-input" type="text" id="work-spray-agent" placeholder="例：ボルドー液、ダントツ"><div class="wx-quick-words" id="work-spray-agent-quick"></div></div>
         <div class="form-group"><label class="form-label">対象（病気・害虫）</label><input class="form-input" type="text" id="work-spray-target" placeholder="例：べと病、カメムシ"><div class="pest-quick" id="work-spray-target-quick"></div></div>
@@ -1202,7 +1229,7 @@ const WORK_TYPES=[
   {label:'芽かき',icon:'🌱'},{label:'誘引',icon:'🪢'},{label:'摘芯',icon:'✂️'},
   {label:'防除',icon:'💧'},{label:'草刈り',icon:'🌾'},{label:'摘房',icon:'🍇'},
   {label:'除葉',icon:'🍃'},{label:'潅水',icon:'🚿'},{label:'施肥',icon:'🌰'},
-  {label:'ボトリング',icon:'🍾'},{label:'収穫',icon:'🧺'},{label:'その他',icon:'✎'}
+  {label:'ボトリング',icon:'🍾'},{label:'ワイナリー作業',icon:'🍷'},{label:'収穫',icon:'🧺'},{label:'その他',icon:'✎'}
 ];
 
 const VARIETIES=[
@@ -1525,7 +1552,7 @@ async function tryFetchEditWeather(){
 async function syncPastWeatherFromArchive(){
   try{
     const metaAll=await dbGetAll('meta');
-    const todayStr=new Date().toISOString().split('T')[0];
+    const todayStr=localISO();
     const syncRec=metaAll.find(x=>x.id==='weatherSyncDate');
     if(syncRec&&syncRec.date===todayStr)return; // すでに今日じっこう済み
     const fields=await dbGetAll('fields');
@@ -1745,7 +1772,9 @@ function dbPut(s,o){return new Promise((res,rej)=>{const q=db.transaction(s,'rea
 function dbClear(s){return new Promise((res,rej)=>{const q=db.transaction(s,'readwrite').objectStore(s).clear();q.onsuccess=()=>res();q.onerror=rej;});}
 function dbDelete(s,key){return new Promise((res,rej)=>{const q=db.transaction(s,'readwrite').objectStore(s).delete(key);q.onsuccess=()=>res();q.onerror=rej;});}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
-function fmtDate(b,o){const d=new Date(b);d.setDate(d.getDate()+o);return d.toISOString().split('T')[0];}
+// 端末の日付（日本なら日本時間）で YYYY-MM-DD を返す。toISOString は世界標準時なので朝9時前に前日になる
+function localISO(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function fmtDate(b,o){const d=(typeof b==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(b))?new Date(b+'T00:00:00'):new Date(b);d.setDate(d.getDate()+o);return localISO(d);}
 
 async function seedRealData(){
   const existing=await dbGetAll('fields');
@@ -1775,7 +1804,7 @@ function onFabClick(){openQuickSheet();}
 async function openQuickSheet(){
   const [fields,plots,works]=await Promise.all([dbGetAll('fields'),dbGetAll('plots'),dbGetAll('work_records')]);
   const plotMap=Object.fromEntries(plots.map(p=>[p.id,p])),fieldMap=Object.fromEntries(fields.map(f=>[f.id,f]));
-  renderQuickEntry(works,fieldMap,plotMap,new Date().toISOString().split('T')[0],'quick-sheet-body');
+  renderQuickEntry(works,fieldMap,plotMap,localISO(),'quick-sheet-body');
   const extra={
     fields:`<button class="quick-import" onclick="closeModal('modal-quick');openModal('modal-field')">🌿 圃場・区画を加える</button>`,
     spray:`<button class="quick-import" onclick="closeModal('modal-quick');openSprayForm()">💧 防除暦に記録する（薬剤ごと）</button>`,
@@ -1934,6 +1963,7 @@ async function addWorkToList(){
         fieldId:fid,fieldName:field?.name||'',plotId:p.id,plotName:p.name,variety:null,scope:'plot',stage,pest,spray});
     }
   }
+  stagedWorks.forEach(s=>{if(s.workType==='草刈り'&&!s.grassKind)s.grassKind=selectedGrassKind;});
   selectedPlotIds=[];selectedWorkVariety=null;
   document.querySelectorAll('#work-plot-multi .plot-multi-chip').forEach(c=>c.classList.remove('active'));
   document.getElementById('work-pest').value='';
@@ -1973,7 +2003,17 @@ async function fillPlotSelect(sid,fid){const plots=(await dbGetAll('plots')).fil
 
 function buildWorkTypeGrid(){document.getElementById('work-type-grid').innerHTML=WORK_TYPES.map(t=>`<button class="wt-chip ${t.label===selectedWorkType?'active':''}" onclick="selectWorkType('${t.label}',this)"><span class="wt-icon">${t.icon}</span><span class="wt-text">${t.label}</span></button>`).join('');}
 function selectWorkType(t,btn){selectedWorkType=t;document.querySelectorAll('.wt-chip').forEach(c=>c.classList.remove('active'));btn.classList.add('active');toggleWorkSprayFields();updateWorkSaveBtn();}
+// 草刈りの種類（株元・通路・電柵下）をえらぶ
+let selectedGrassKind='kabumoto';
+function renderGrassKindRow(){
+  const el=document.getElementById('work-grass-kind');if(!el)return;
+  if(selectedWorkType!=='草刈り'){el.style.display='none';selectedGrassKind='kabumoto';return;}
+  el.style.display='flex';
+  el.innerHTML=Object.entries(GRASS_KINDS).map(([k,v])=>`<button type="button" class="vp-chip ${selectedGrassKind===k?'active':''}" onclick="selectedGrassKind='${k}';renderGrassKindRow()">${v.icon} ${v.label}</button>`).join('')
+    +'<span class="form-hint" style="width:100%;margin:2px 0 0">進捗に数えるのは株元だけ。通路・電柵下は済んだ日付だけ残ります。</span>';
+}
 async function toggleWorkSprayFields(){
+  renderGrassKindRow();
   const box=document.getElementById('work-spray-fields');
   if(!box)return;
   if(selectedWorkType==='防除'){
@@ -2017,7 +2057,7 @@ function renderStageInfo(selectId, boxId){
     <div class="stage-info-note">※ 日数は品種・その年の天気で前後します。記録がたまると、自分の畑の実際の日数で見直せます。</div>
   </div>`;
 }
-function openWorkForm(t){selectedWorkType=t;buildWorkTypeGrid();document.getElementById('work-date').value=new Date().toISOString().split('T')[0];
+function openWorkForm(t){selectedWorkType=t;buildWorkTypeGrid();document.getElementById('work-date').value=localISO();
   document.getElementById('work-field').value='';
   document.getElementById('work-plot-group').style.display='none';document.getElementById('work-variety-group').style.display='none';
   document.getElementById('work-stage').innerHTML=stageOptions('');document.getElementById('work-stage-info')&&(document.getElementById('work-stage-info').innerHTML='');
@@ -2040,6 +2080,11 @@ async function saveWork(){
     const before=stagedWorks.length;
     await addWorkToList();
     if(stagedWorks.length===before)return; // 足せなかった（薬剤名がないなど）
+  }
+  // ワイナリーの作業は圃場なしで記録できる
+  if(!stagedWorks.length&&WINERY_WORKS.includes(selectedWorkType)){
+    const t=WORK_TYPES.find(x=>x.label===selectedWorkType);
+    stagedWorks.push({fieldId:null,plotId:null,scope:'farm',workType:selectedWorkType,workIcon:t?t.icon:'🍷'});
   }
   if(!stagedWorks.length){showToast('圃場をえらんでください');return;}
   const iso=isoWeek(date);
@@ -2076,6 +2121,7 @@ async function saveWork(){
       weather:weather?{...weather}:null,
       comment, pest:s.pest||'', photos:workPhotos.length?[...workPhotos]:null,
       spray:s.spray?{...s.spray}:null, spray_id:sprayIdOf[i]||null,
+      grass_kind:s.workType==='草刈り'?(s.grassKind||'kabumoto'):null,
       iso_year:iso.year,iso_week:iso.week,created_at:new Date().toISOString()};
     await dbPut('work_records',rec);
     // 誘引なら進捗を連動（区画スコープのときのみ）
@@ -2486,6 +2532,24 @@ async function deleteEditWork(){
   if(btn){btn.textContent='この記録を削除する';btn.style.color='var(--wine)';btn.style.background='none';}
   closeModal('modal-edit-work');showToast('記録を削除しました');renderTab(currentTab);
 }
+// 一覧から消す：1回目で「もう一度押すと消えます」にかわり、3秒以内にもう一度押すと消える
+let listDelArmed=null, listDelTimer=null;
+async function listDelete(ev,btn,ids,what){
+  ev.stopPropagation();
+  ids=String(ids).split(',').filter(Boolean);
+  if(listDelArmed!==btn){
+    if(listDelArmed){listDelArmed.classList.remove('armed');listDelArmed.textContent=listDelArmed.dataset.label;}
+    listDelArmed=btn;btn.dataset.label=btn.dataset.label||btn.textContent;
+    btn.classList.add('armed');btn.textContent=`もう一度押すと${what}を消します`;
+    clearTimeout(listDelTimer);
+    listDelTimer=setTimeout(()=>{btn.classList.remove('armed');btn.textContent=btn.dataset.label;listDelArmed=null;},3000);
+    return;
+  }
+  clearTimeout(listDelTimer);listDelArmed=null;
+  for(const id of ids){await dbDelete('work_records',id);}
+  showToast(`${ids.length}件の記録を消しました`);
+  renderWork(true);
+}
 // 圃場セレクト等を再構築しないモーダル開閉（編集用）
 function openModalNoFill(id){document.getElementById(id).classList.add('open');}
 
@@ -2501,6 +2565,18 @@ function barColor(p){return p>=80?'var(--leaf)':p>=50?'var(--dusk)':'var(--wine)
 const PROGRESS_WORKS=['摘芯','誘引','草刈り'];
 const ROUND_DONE_RATIO=0.9; // 全区画の9割が済んだら1巡完了
 
+// 草刈りの種類：進捗（巡目・遅れ）は株元だけで数える。通路（モア）と電柵下は済んだ日付だけ横に出す
+const GRASS_KINDS={kabumoto:{label:'株元',icon:'🌾'},tsuro:{label:'通路',icon:'🚜'},densaku:{label:'電柵下',icon:'⚡'}};
+function grassKindOf(w){return w.work_type==='草刈り'?(w.grass_kind||'kabumoto'):null;}
+// 進捗に数える記録か（草刈りは株元だけ）
+function countsForProgress(w){return w.work_type!=='草刈り'||grassKindOf(w)==='kabumoto';}
+// 日報の書き方から草刈りの種類を決める
+function grassKindFromText(s){
+  if(/電柵/.test(s))return 'densaku';
+  if(/モア|通路|乗用|ハンマー/.test(s))return 'tsuro';
+  return 'kabumoto';
+}
+
 // 進捗データのキー：plotId__workType
 function progKey(plotId,workType){return plotId+'__'+workType;}
 
@@ -2508,7 +2584,7 @@ function progKey(plotId,workType){return plotId+'__'+workType;}
 function countRoundsByPlot(works, workType){
   const cnt={}; // plotId -> 回数
   for(const w of works){
-    if(w.work_type!==workType||!w.plot_id)continue;
+    if(w.work_type!==workType||!w.plot_id||!countsForProgress(w))continue;
     cnt[w.plot_id]=(cnt[w.plot_id]||0)+1;
   }
   return cnt;
@@ -2585,6 +2661,7 @@ async function applyTrellisProgress(plotId, date, suggestedPct){
 function workTargetLabel(w, plotMap, fieldMap){
   // 日報取込の未登録区画（plot_idなし・区画名あり）
   if(!w.plot_id && w.import_plot_name){const f=fieldMap[w.field_id];return `${f?.name||'圃場不明'} › ${w.import_plot_name}（未登録）`;}
+  if(w.scope==='farm'&&!w.field_id)return WINERY_WORKS.includes(w.work_type)?'ワイナリー':'農園全体';
   if(w.scope==='field'||!w.plot_id){const f=fieldMap[w.field_id];return (f?.name||'不明')+' ぜんぶ';}
   const p=plotMap[w.plot_id];
   const fn=p?fieldMap[p.field_id]?.name:'';
@@ -2616,7 +2693,7 @@ function progressStatus(works, plots, progressRows){
     const comp=plots.map(p=>({p,c:prog[p.id]?prog[p.id].completedRounds:0}));
     const maxR=Math.max(0,...comp.map(x=>x.c));
     const remaining=maxR>0?comp.filter(x=>x.c<maxR).map(x=>x.p):[];
-    const last=sortWorksNewest(works.filter(x=>x.work_type===w))[0];
+    const last=sortWorksNewest(works.filter(x=>x.work_type===w&&countsForProgress(x)))[0];
     out[w]={prog,maxR,remaining,lastDate:last?last.work_date:null,overall:overallRound(prog,plots)};
   }
   return out;
@@ -2650,7 +2727,7 @@ function plotListLabel(list, fieldMap){
 
 async function renderDashboard(){
   const now=new Date(),days=['日','月','火','水','木','金','土'];
-  const todayStr=now.toISOString().split('T')[0];
+  const todayStr=localISO(now);
   document.getElementById('hero-date').textContent=`${now.getMonth()+1}月${now.getDate()}日（${days[now.getDay()]}）`;
   const [fields,plots,works,harvest,progressRows,sprays]=await Promise.all([dbGetAll('fields'),dbGetAll('plots'),dbGetAll('work_records'),dbGetAll('harvest'),dbGetAll('progress'),dbGetAll('spray')]);
   const plotMap=Object.fromEntries(plots.map(p=>[p.id,p])),fieldMap=Object.fromEntries(fields.map(f=>[f.id,f]));
@@ -2832,6 +2909,9 @@ function overdueLimit(w, plot){
 // 開いている圃場（描きなおしても開いたままにする）
 const pgOpenFields=new Set();
 function togglePgField(fid,open){if(open)pgOpenFields.add(fid);else pgOpenFields.delete(fid);}
+// 進捗タブでは圃場をはじめから開いておき、閉じたものだけ覚える
+const pgClosedDetail=new Set();
+function togglePgDetail(fid,open){if(open)pgClosedDetail.delete(fid);else pgClosedDetail.add(fid);}
 
 // 区画×作業ごとに、前回の日付と経過日数・遅れかどうかを出す
 // ・圃場ぜんぶへの記録は、その圃場の全区画に入れる
@@ -2839,7 +2919,7 @@ function togglePgField(fid,open){if(open)pgOpenFields.add(fid);else pgOpenFields
 function overdueStatus(works, plots, todayStr){
   const out={}; // w -> plotId -> {last, days, overdue}
   for(const w of PROGRESS_WORKS){
-    const ws=works.filter(x=>x.work_type===w&&x.work_date);
+    const ws=works.filter(x=>x.work_type===w&&x.work_date&&countsForProgress(x));
     const lastAny=ws.reduce((m,x)=>x.work_date>m?x.work_date:m,'');
     const active=lastAny&&daysBetween(lastAny,todayStr)<=45;
     // 今シーズンの最初の記録（連続して動いている期間の始まりのめやす）
@@ -2861,12 +2941,22 @@ function overdueStatus(works, plots, todayStr){
 }
 
 // ③ 進捗：圃場ごとにたたんだ表。色の濃さ＝済んだ巡の数、赤＝前回から日にちがたっている
-function renderProgressGrid(fields,plots,pstat,works,todayStr){
-  const el=document.getElementById('dash-progress');
+function renderProgressGrid(fields,plots,pstat,works,todayStr,elId){
+  const el=document.getElementById(elId||'dash-progress');if(!el)return;
+  const detail=elId==='trellis-grid'; // 進捗タブ：圃場は開いたまま、前回の日付も出す
   if(!fields.length||!plots.length){el.innerHTML='<div class="empty-state"><div class="empty-icon">🌿</div><div class="empty-text">圃場と区画を加えると<br>ここに進捗が出ます</div></div>';return;}
   const od=overdueStatus(works,plots,todayStr);
+  // 通路・電柵下の草刈り：区画ごとの最後の記録（圃場ぜんぶの記録はその圃場の全区画に入れる）。今シーズン（120日以内）だけ
+  const grassSide={tsuro:{},densaku:{}};
+  for(const x of works){
+    const k=grassKindOf(x);if(k!=='tsuro'&&k!=='densaku'||!x.work_date)continue;
+    if(daysBetween(x.work_date,todayStr)>120)continue;
+    const targets=x.plot_id?[x.plot_id]:plots.filter(p=>p.field_id===x.field_id).map(p=>p.id);
+    const partial=/進行中|途中/.test(x.comment||'');
+    for(const pid of targets){const cur=grassSide[k][pid];if(!cur||x.work_date>cur.date||(x.work_date===cur.date&&!partial))grassSide[k][pid]={date:x.work_date,partial};}
+  }
   const cls=n=>'pg-r'+Math.min(n,4);
-  const head=`<tr><th></th>${PROGRESS_WORKS.map(w=>`<th class="pg-head-work" onclick="progressWorkType='${w}';switchTab('trellis')">${workIcon(w)} ${w}</th>`).join('')}</tr>`;
+  const head=`<tr><th></th>${PROGRESS_WORKS.map(w=>`<th class="pg-head-work" onclick="progressWorkType='${w}';${elId==='trellis-grid'?'renderTrellis()':'switchTab(\'trellis\')'}">${workIcon(w)} ${w}</th>`).join('')}</tr>`;
   // 作業ごとの全体（いちばん上に1行で）
   const totals=`<div class="pg-totals">${PROGRESS_WORKS.map(w=>{
     const late=plots.filter(p=>od[w][p.id].overdue).length;
@@ -2889,16 +2979,19 @@ function renderProgressGrid(fields,plots,pstat,works,todayStr){
       const partial=pr.pct>0&&pr.pct<100;
       const nx=homeNextCells[w+'|'+p.id]?' pg-next':'';
       const txt=n?`${n}${partial?'<span style="font-weight:400">+</span>':''}`:(partial?`${pr.pct}%`:'–');
-      const ago=o.days!=null?`<span class="pg-ago">${o.days===0?'今日':o.days+'日前'}</span>`:(o.overdue?'<span class="pg-ago">未</span>':'');
-      return `<td class="pg-cell ${cls(n)}${nx}${o.overdue?' pg-late':''}" title="${escH(w)}：${n}巡済${o.last?` ・ 前回 ${shortMD(o.last)}`:''} ・ 基準${o.lim}日" onclick="quickEntry('${w}','${f.id}',['${p.id}'])">${txt}${ago}</td>`;
+      const ago=o.days!=null?`<span class="pg-ago">${o.days===0?'今日':o.days+'日前'}${detail&&o.last?' ・ '+shortMD(o.last):''}</span>`:(o.overdue?'<span class="pg-ago">未</span>':'');
+      // 草刈りのマスには、通路・電柵下の最後に済んだ日付を小さく
+      const side=w==='草刈り'?`<span class="pg-side">${['tsuro','densaku'].map(k=>{const g=grassSide[k][p.id];return `<i class="${g?'':'none'}${g&&g.partial?' part':''}" title="${GRASS_KINDS[k].label}${g?'：'+shortMD(g.date)+(g.partial?'（途中）':''):'：まだ'}">${GRASS_KINDS[k].icon}${g?shortMD(g.date)+(g.partial?'途中':''):'–'}</i>`;}).join('')}</span>`:'';
+      return `<td class="pg-cell ${cls(n)}${nx}${o.overdue?' pg-late':''}" title="${escH(w)}：${n}巡済${o.last?` ・ 前回 ${shortMD(o.last)}`:''} ・ 基準${o.lim}日" onclick="quickEntry('${w}','${f.id}',['${p.id}'])">${txt}${ago}${side}</td>`;
     }).join('')}</tr>`).join('');
-    blocks+=`<details class="pg-field-box ${lateTotal?'has-late':''}" ${pgOpenFields.has(f.id)?'open':''} ontoggle="togglePgField('${f.id}',this.open)">
+    blocks+=`<details class="pg-field-box ${lateTotal?'has-late':''}" ${(detail?!pgClosedDetail.has(f.id):pgOpenFields.has(f.id))?'open':''} ontoggle="${detail?'togglePgDetail':'togglePgField'}('${f.id}',this.open)">
       <summary><span class="pg-field-name">${escH(f.name)}</span><span class="pg-field-count">${fp.length}区画</span>${tag}</summary>
       <table class="pg-table">${head}${rows}</table>
     </details>`;
   }
   el.innerHTML=`<div class="pg-wrap">${totals}${blocks}
     <div class="pg-legend"><span><i class="pg-r0"></i>まだ</span><span><i class="pg-r1"></i>1巡</span><span><i class="pg-r2"></i>2巡</span><span><i class="pg-r3"></i>3巡〜</span><span><i style="background:none;outline:2px solid #B03A3A;outline-offset:-2px"></i>遅れ</span><span><i style="background:none;outline:2px solid var(--dusk);outline-offset:-2px"></i>次にやる</span></div>
+    <div class="pg-legend" style="margin-top:2px">草刈りの数字は株元。横の 🚜 は通路（モア）、⚡ は電柵下を最後にした日です。</div>
     <div class="pg-legend" style="margin-top:2px">赤は前回から基準の日数（${PROGRESS_WORKS.map(w=>`${w}${OVERDUE_CFG.base[w]}日`).join('・')}、品種で変わります）以上たった区画。マスを押すと記入できます。<span class="section-link" onclick="openSettings()">基準を変える ›</span></div></div>`;
 }
 
@@ -2939,7 +3032,7 @@ function renderDashPest(works,fieldMap,plotMap,todayStr){
 
 // 去年の同じ週（±1週）に何をしていたかを集計
 function lastYearSameWeekSummary(works){
-  const todayStr=new Date().toISOString().split('T')[0];
+  const todayStr=localISO();
   const iso=isoWeek(todayStr);
   const targetYear=iso.year-1;
   const weeks=[iso.week-1,iso.week,iso.week+1];
@@ -2987,7 +3080,7 @@ function renderDashClimate(fields,harvest,now){
 function renderDashWeather(){
   const el=document.getElementById('dash-weather');if(!el)return;
   const wk=document.getElementById('dash-weather-week');
-  const todayStr=new Date().toISOString().split('T')[0];
+  const todayStr=localISO();
   const keys=Object.keys(forecastCache).sort().filter(d=>d>=todayStr).slice(0,5);
   if(!keys.length){
     el.innerHTML=`<div class="home-wx" onclick="dashLoadWeather()"><div class="home-wx-emoji">📡</div><div class="home-wx-temp">予報を<br>よみこむ</div></div>`;
@@ -3353,7 +3446,7 @@ async function renderWork(skipBar){
     // 同じ圃場×作業×ステージ×病害虫×コメントで、区画指定のあるものをまとめる
     const merged=[]; const mergeMap={};
     for(const w of ws){
-      const sameKey=`${w.field_id}__${w.work_type}__${w.stage||''}__${w.pest||''}__${w.comment||''}`;
+      const sameKey=`${w.field_id}__${w.work_type}__${w.grass_kind||''}__${w.stage||''}__${w.pest||''}__${w.comment||''}`;
       const hasPhoto=w.photos&&w.photos.length;
       // 区画スコープで写真なしのものだけまとめる（写真や個別事情があるものは単独表示）
       if(w.plot_id && !hasPhoto){
@@ -3369,13 +3462,14 @@ async function renderWork(skipBar){
         const f=fieldMap[w.field_id];
         const plotNames=m.items.map(x=>plotMap[x.plot_id]?.name).filter(Boolean);
         const ids=m.items.map(x=>x.id).join(',');
-        return `<div class="work-item work-item-tap" onclick="openEditMergedWork('${ids}')"><div class="work-badge">${wt.icon}</div><div class="work-info"><div class="work-name">${w.work_type}</div><div class="work-meta">${f?f.name:''}</div><div class="work-plot-tags">${plotNames.map(n=>`<span class="work-plot-tag">${n}</span>`).join('')}</div>${w.weather?`<div class="work-meta">${weatherLine(w.weather)}</div>`:''}${w.stage?`<span class="work-stage-tag">${w.stage}</span>`:''}${w.pest?`<span class="work-stage-tag" style="border-color:var(--wine);color:var(--wine)">🐛 ${w.pest}</span>`:''}${w.comment?`<div class="work-meta" style="font-style:italic;color:var(--bark);margin-top:3px">${w.comment}</div>`:''}</div><span class="work-merge-count">${m.items.length}区画</span><div class="work-edit-hint">›</div></div>`;
+        return `<div class="work-item work-item-tap" onclick="openEditMergedWork('${ids}')"><div class="work-badge">${wt.icon}</div><div class="work-info"><div class="work-name">${w.work_type}${w.work_type==='草刈り'&&w.grass_kind&&w.grass_kind!=='kabumoto'?`（${GRASS_KINDS[w.grass_kind].label}）`:''}</div><div class="work-meta">${f?f.name:''}</div><div class="work-plot-tags">${plotNames.map(n=>`<span class="work-plot-tag">${n}</span>`).join('')}</div>${w.weather?`<div class="work-meta">${weatherLine(w.weather)}</div>`:''}${w.stage?`<span class="work-stage-tag">${w.stage}</span>`:''}${w.pest?`<span class="work-stage-tag" style="border-color:var(--wine);color:var(--wine)">🐛 ${w.pest}</span>`:''}${w.comment?`<div class="work-meta" style="font-style:italic;color:var(--bark);margin-top:3px">${w.comment}</div>`:''}</div><div class="work-side"><span class="work-merge-count">${m.items.length}区画</span><button class="work-del" onclick="listDelete(event,this,'${ids}','${m.items.length}件')">消す</button></div><div class="work-edit-hint">›</div></div>`;
       }
       const tgt=workTargetLabel(w,plotMap,fieldMap);
-      return `<div class="work-item work-item-tap" onclick="openEditWork('${w.id}')"><div class="work-badge">${wt.icon}</div><div class="work-info"><div class="work-name">${w.work_type}</div><div class="work-meta">${tgt}</div>${w.weather?`<div class="work-meta">${weatherLine(w.weather)}</div>`:''}${w.stage?`<span class="work-stage-tag">${w.stage}</span>`:''}${w.pest?`<span class="work-stage-tag" style="border-color:var(--wine);color:var(--wine)">🐛 ${w.pest}</span>`:''}${w.comment?`<div class="work-meta" style="font-style:italic;color:var(--bark);margin-top:3px">${w.comment}</div>`:''}</div>${w.photos&&w.photos.length?`<div class="work-thumb-wrap" onclick="event.stopPropagation();openWorkPhotos('${w.id}')"><img class="work-thumb" src="${normPhoto(w.photos[0]).url}">${w.photos.length>1?`<span class="work-thumb-count">${w.photos.length}</span>`:''}</div>`:''}<div class="work-edit-hint">›</div></div>`;
+      return `<div class="work-item work-item-tap" onclick="openEditWork('${w.id}')"><div class="work-badge">${wt.icon}</div><div class="work-info"><div class="work-name">${w.work_type}${w.work_type==='草刈り'&&w.grass_kind&&w.grass_kind!=='kabumoto'?`（${GRASS_KINDS[w.grass_kind].label}）`:''}</div><div class="work-meta">${tgt}</div>${w.weather?`<div class="work-meta">${weatherLine(w.weather)}</div>`:''}${w.stage?`<span class="work-stage-tag">${w.stage}</span>`:''}${w.pest?`<span class="work-stage-tag" style="border-color:var(--wine);color:var(--wine)">🐛 ${w.pest}</span>`:''}${w.comment?`<div class="work-meta" style="font-style:italic;color:var(--bark);margin-top:3px">${w.comment}</div>`:''}</div>${w.photos&&w.photos.length?`<div class="work-thumb-wrap" onclick="event.stopPropagation();openWorkPhotos('${w.id}')"><img class="work-thumb" src="${normPhoto(w.photos[0]).url}">${w.photos.length>1?`<span class="work-thumb-count">${w.photos.length}</span>`:''}</div>`:''}<button class="work-del" onclick="listDelete(event,this,'${w.id}','この記録')">消す</button><div class="work-edit-hint">›</div></div>`;
     }).join('<div class="divider"></div>');
     const d=new Date(date),label=isNaN(d)?date:`${d.getMonth()+1}月${d.getDate()}日`,iso=isNaN(d)?null:isoWeek(date);
-    return `<div><div class="mincho" style="font-size:14px;font-weight:600;color:var(--bark);padding:0 0 8px;letter-spacing:.08em">${label}${iso?`<span style="font-size:11px;color:var(--text-muted);margin-left:8px">${iso.year}年 第${iso.week}週</span>`:''}</div><div class="card" style="padding:0 18px">${rows}</div></div>`;
+    const dayIds=ws.map(x=>x.id).join(',');
+    return `<div><div class="work-day-head"><span class="mincho" style="font-size:14px;font-weight:600;color:var(--bark);letter-spacing:.08em">${label}${iso?`<span style="font-size:11px;color:var(--text-muted);margin-left:8px;font-family:inherit">${iso.year}年 第${iso.week}週</span>`:''}</span><button class="work-del day" onclick="listDelete(event,this,'${dayIds}','この日の${ws.length}件')">🗑 この日の${ws.length}件を消す</button></div><div class="card" style="padding:0 18px">${rows}</div></div>`;
   }).join('');
 }
 
@@ -3412,9 +3506,48 @@ async function renderTrellis(){
   const wt=progressWorkType;
   const prog=buildPlotProgress(works,plots,progressRows,wt);
   const oround=overallRound(prog,plots);
+  const todayStr=localISO();
+  const pstat=progressStatus(works,plots,progressRows);
+  const od=overdueStatus(works,plots,todayStr);
 
-  // ヘッダー：作業切り替え＋全体巡目
-  let html=`<div class="prog-header">
+  // ① ホームと同じ表（圃場は開いたまま・前回の日付つき）
+  let html=`<div class="section" style="padding-bottom:6px"><div class="home-label" style="margin-bottom:8px">区画×作業の進み具合</div><div id="trellis-grid"></div></div>`;
+
+  // ② えらんだ作業のくわしく：区画ごとに前回・経過・基準・次のめやす・状態
+  const lastRec={}; // plotId -> 最後の記録
+  for(const x of works){
+    if(x.work_type!==wt||!x.work_date||!countsForProgress(x))continue;
+    const targets=x.plot_id?[x.plot_id]:plots.filter(p=>p.field_id===x.field_id).map(p=>p.id);
+    for(const pid of targets){const c=lastRec[pid];if(!c||x.work_date>c.work_date)lastRec[pid]=x;}
+  }
+  html+=`<div class="section" style="padding-top:6px"><div class="home-label" style="margin-bottom:8px">作業ごとのくわしく</div>`;
+  html+=`<div class="prog-seg" style="margin-bottom:10px">${PROGRESS_WORKS.map(w=>`<button class="${w===wt?'active':''}" onclick="setProgressWork('${w}')">${workIcon(w)} ${w}</button>`).join('')}</div>`;
+  const lateAll=plots.filter(p=>od[wt][p.id].overdue).length;
+  html+=`<div class="pd-summary"><b>${oround>0?`${oround}巡目まで完了`:'1巡目 進行中'}</b> ・ 全${plots.length}区画${lateAll?` ・ <span style="color:#B03A3A;font-weight:700">遅れ${lateAll}</span>`:''}${wt==='草刈り'?' ・ 株元で数えています':''}</div>`;
+  for(const f of fields){
+    const fps=plots.filter(p=>p.field_id===f.id);if(!fps.length)continue;
+    // 遅れ→前回が古い順にならべる
+    const rows=fps.map(p=>({p,o:od[wt][p.id],r:lastRec[p.id],pr:prog[p.id]||{completedRounds:0,pct:0}}))
+      .sort((a,b)=>(b.o.overdue-a.o.overdue)||((b.o.days??9999)-(a.o.days??9999)));
+    html+=`<div class="pd-field">${escH(f.name)}<span>${fps.length}区画</span></div><div class="card pd-card">`;
+    html+=rows.map(({p,o,r,pr})=>{
+      const st=r?((r.comment||'').match(/進行中|途中/)?'途中':'済'):'';
+      const nextD=o.last?fmtDate(o.last,o.lim):null;
+      const nextTxt=o.last?(o.overdue?`${o.days-o.lim}日すぎ`:`${shortMD(nextD)}ごろ`):(o.overdue?'今シーズン未':'—');
+      return `<div class="pd-row ${o.overdue?'late':''}" onclick="quickEntry('${wt}','${f.id}',['${p.id}'])">
+        <div class="pd-name">${escH(p.name)}<small>${escH((p.varieties||[]).filter(v=>v!=='未定').join('・'))}</small></div>
+        <div class="pd-col"><b>${o.last?shortMD(o.last):'—'}</b><small>${o.days!=null?(o.days===0?'今日':o.days+'日前'):'まだ'}${st==='途中'?' ・ 途中':''}</small></div>
+        <div class="pd-col"><b>${pr.completedRounds||0}巡</b><small>基準${o.lim}日</small></div>
+        <div class="pd-col next"><b>${nextTxt}</b><small>次のめやす</small></div>
+      </div>`;
+    }).join('');
+    html+=`</div>`;
+  }
+  html+=`</div>`;
+
+  // ③ 手で巡目を直す（記録がなくても済んだことにしたいときなど）
+  html+=`<details class="prog-manual" ${trellisManualOpen?'open':''} ontoggle="trellisManualOpen=this.open"><summary>巡目を手で直す（${wt}）</summary>`;
+  html+=`<div class="prog-header">
     <div class="prog-seg">${PROGRESS_WORKS.map(w=>`<button class="${w===wt?'active':''}" onclick="setProgressWork('${w}')">${(WORK_TYPES.find(t=>t.label===w)||{}).icon||''} ${w}</button>`).join('')}</div>
     <div class="prog-overall">
       <div class="prog-overall-round">${oround>0?`${oround}巡目 完了`:'1巡目 進行中'}</div>
@@ -3460,8 +3593,11 @@ async function renderTrellis(){
     }).join('<div class="divider"></div>');
     html+=`</div></div>`;
   }
+  html+=`</details>`;
   document.getElementById('trellis-content').innerHTML=html;
+  renderProgressGrid(fields,plots,pstat,works,todayStr,'trellis-grid');
 }
+let trellisManualOpen=false;
 function setProgressWork(w){progressWorkType=w;renderTrellis();}
 
 // 圃場の全区画をまとめて完了(100%)にする
@@ -3518,7 +3654,7 @@ async function renderHarvest(){
 
   if(!sorted.length){html+='<div class="empty-state"><div class="empty-icon">🍇</div><div class="empty-text">まだ収穫の記録がありません<br>右下の ＋ から加えましょう</div></div>';}
   else{html+='<div class="harvest-section-title">収穫の記録</div><div class="card" style="margin:0 18px 18px">';html+=sorted.map(h=>{const p=plotMap[h.plot_id],f=p?fieldMap[p.field_id]:null,d=new Date(h.harvest_date),m=isNaN(d)?'':`${d.getMonth()+1}月`,day=isNaN(d)?h.harvest_date:`${d.getDate()}`,vname=h.variety||(p?.varieties||[]).join('・')||'不明',q=[];if(h.brix)q.push(`糖度 ${h.brix}°`);if(h.acidity)q.push(`酸度 ${h.acidity}`);if(h.ph)q.push(`pH ${h.ph}`);return `<div class="harvest-record"><div class="harvest-date-badge"><div class="harvest-date-d">${day}</div><div class="harvest-date-m">${m}</div></div><div class="harvest-divider-v"></div><div class="harvest-info"><div class="harvest-plot">${f?.name||''}${p?' ・ '+p.name:''}</div><span class="plot-chip" style="${varietyStyle(h.variety||(p?.varieties||[])[0])};display:inline-block;margin:4px 0;font-size:10px">${vname}</span>${q.length?`<div class="harvest-details">${q.join(' ・ ')}</div>`:''}${h.comment?`<div class="harvest-details" style="font-style:italic">${h.comment}</div>`:''}</div><div class="harvest-kg">${h.weight_kg} kg</div></div>`;}).join('<div class="divider"></div>');html+='</div>';}
-  document.getElementById('harvest-content').innerHTML=html;document.getElementById('harvest-date').value=new Date().toISOString().split('T')[0];
+  document.getElementById('harvest-content').innerHTML=html;document.getElementById('harvest-date').value=localISO();
 }
 
 // 収穫の分析（品種別・年別・開花から収穫までの日数）
@@ -3623,7 +3759,7 @@ const SPRAY_INTERVAL_DAYS=10; // 基本間隔（日）
 const SENSITIVE_STAGES=['開花前','開花開始','開花初期','満開期','開花後期','結実期','果粒肥大期','着色成熟開始（ヴェレゾン）'];
 
 function fmtMD(dateStr){const d=new Date(dateStr+'T00:00:00');if(isNaN(d))return dateStr;const days=['日','月','火','水','木','金','土'];return `${d.getMonth()+1}月${d.getDate()}日(${days[d.getDay()]})`;}
-function addDays(dateStr,n){const d=new Date(dateStr+'T00:00:00');d.setDate(d.getDate()+n);return d.toISOString().split('T')[0];}
+function addDays(dateStr,n){const d=new Date(dateStr+'T00:00:00');d.setDate(d.getDate()+n);return localISO(d);}
 
 // 直近の作業記録から、いまの生育ステージを推定（最後にステージが記録された作業）
 function currentStageFromWorks(works){
@@ -3674,7 +3810,7 @@ function buildSprayPlan(sprays, works){
   }
 
   // 予報の雨を見る
-  const todayStr=new Date().toISOString().split('T')[0];
+  const todayStr=localISO();
   let heavyRainDays=[];
   Object.keys(forecastCache).sort().forEach(ds=>{
     if(ds<todayStr) return;
@@ -3722,7 +3858,7 @@ function tenToDay(ten){return ten===1?5:ten===2?15:ten===3?25:10;}
 function scheduleDate(year, item){return `${year}-${String(item.month).padStart(2,'0')}-${String(tenToDay(item.ten)).padStart(2,'0')}`;}
 // 今日の日付に対して「次にやるべき防除回」を返す
 function nextScheduleItem(year){
-  const today=new Date().toISOString().split('T')[0];
+  const today=localISO();
   for(const item of SPRAY_SCHEDULE){
     if(scheduleDate(year,item)>=today) return item;
   }
@@ -3730,7 +3866,7 @@ function nextScheduleItem(year){
 }
 // 直近で済ませた回（今日以前で最も近い）
 function currentScheduleItem(year){
-  const today=new Date().toISOString().split('T')[0];
+  const today=localISO();
   let cur=null;
   for(const item of SPRAY_SCHEDULE){
     if(scheduleDate(year,item)<=today) cur=item; else break;
@@ -3742,7 +3878,7 @@ let stagedAgents=[]; // この防除で足した薬剤 [{agent,target,dilution,a
 function openSprayForm(){
   editingSprayId=null;
   document.getElementById('modal-spray-title').textContent='防除を記す';
-  document.getElementById('spray-date').value=(sprayCalSelDate)||new Date().toISOString().split('T')[0];
+  document.getElementById('spray-date').value=(sprayCalSelDate)||localISO();
   ['spray-agent','spray-target','spray-dilution','spray-amount','spray-comment','spray-wx-text','spray-wx-tmax','spray-wx-tmin'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
   document.getElementById('spray-delete-btn').style.display='none';
   stagedAgents=[];renderSprayAgentList();
@@ -3886,7 +4022,7 @@ async function renderSpray(){
   // 状態サマリ：最後の防除からの日数、今月の防除回数、未対応の発生メモ数
   const sortedSpray=[...sprays].sort((a,b)=>b.spray_date.localeCompare(a.spray_date));
   const lastSpray=sortedSpray[0];
-  const daysSince=lastSpray?Math.floor((new Date(now.toISOString().split('T')[0])-new Date(lastSpray.spray_date))/86400000):null;
+  const daysSince=lastSpray?Math.floor((new Date(localISO(now))-new Date(lastSpray.spray_date))/86400000):null;
   const thisMonthKey=`${sprayCalYear}-${String(sprayCalMonth+1).padStart(2,'0')}`;
   const monthCount=sprays.filter(s=>s.spray_date.startsWith(thisMonthKey)).length;
 
@@ -3925,7 +4061,7 @@ async function renderSpray(){
   const first=new Date(sprayCalYear,sprayCalMonth,1);
   const startDow=first.getDay();
   const daysInMonth=new Date(sprayCalYear,sprayCalMonth+1,0).getDate();
-  const todayStr=now.toISOString().split('T')[0];
+  const todayStr=localISO(now);
   html+=`<div class="cal-nav">
     <button class="cal-nav-btn" onclick="sprayCalMove(-1)">‹</button>
     <div class="cal-nav-title">${sprayCalYear}年 ${sprayCalMonth+1}月</div>
@@ -4328,7 +4464,7 @@ async function cmpFetchYear(field,year){
   let start=`${year}-01-01`;
   let end=`${year}-12-31`;
   const endDate=new Date(end+'T00:00:00');
-  if(endDate>today){end=today.toISOString().split('T')[0];}
+  if(endDate>today){end=localISO(today);}
   const url=`https://archive-api.open-meteo.com/v1/archive?latitude=${field.lat}&longitude=${field.lng}&start_date=${start}&end_date=${end}&daily=precipitation_sum,sunshine_duration&timezone=Asia%2FTokyo`;
   const res=await fetch(url);
   if(!res.ok)throw new Error('HTTP '+res.status);
@@ -4400,33 +4536,106 @@ function normalizePlotName(name){
   return map[name]||name;
 }
 
+// 日報でよく使う品種の略号
+const VARIETY_ABBR={PN:'ピノ・ノワール',CH:'シャルドネ',CHA:'シャルドネ',SB:'ソーヴィニヨン・ブラン',SV:'ソーヴィニヨン・ブラン',SM:'セミヨン',SE:'セミヨン',AL:'アルバリーニョ',ALB:'アルバリーニョ',PM:'プティ・マンサン',ME:'メルロー',MR:'メルロー',MER:'メルロー',CS:'カベルネ・ソーヴィニヨン',SG:'サンジョベーゼ',SAN:'サンジョベーゼ',TE:'テンプラニーリョ',TP:'テンプラニーリョ',MB:'マルベック',MAL:'マルベック'};
+// トークンが品種（略号・名前・ノアール表記）なら品種名を返す
+function varietyFromToken(tk){
+  const t=String(tk).toUpperCase().replace(/\s/g,'');
+  if(VARIETY_ABBR[t])return VARIETY_ABBR[t];
+  const n=String(tk).replace(/ノアール/g,'ノワール').replace(/[・\s]/g,'');
+  const v=VARIETIES.find(v=>v.name.replace(/・/g,'')===n&&v.name!=='その他'&&v.name!=='未定');
+  return v?v.name:null;
+}
+
 // 1行を解析して作業レコード候補を返す（圃場・区画・作業の順番は問わない）
+// 作業名の言いかえ（書く人によってちがう言い方を、アプリの作業名にそろえる）
+const WORK_SYNONYMS=[
+  [/モア[掛が]け|モアー?がけ|モア刈り|刈り?払い|除草|草刈(?!り)/g,'草刈り'],
+  [/消毒|薬剤散布|薬散|SS散布/g,'防除'],
+  [/芽欠き|芽掻き/g,'芽かき'],
+  [/摘心/g,'摘芯'],
+  [/灌水|かん水/g,'潅水'],
+  [/房切り|摘粒/g,'摘房'],
+  [/葉かき|葉欠き|除葉作業/g,'除葉'],
+  [/瓶詰め?/g,'ボトリング']
+];
+// 畑ではなくワイナリーでする作業（圃場・区画にひもづけない）
+const WINERY_WORKS=['ボトリング','ワイナリー作業'];
+// これらの言葉があれば「ワイナリー作業」として、書いてある中身をそのままメモに残す
+const WINERY_RE=/(プレス|仕込み?|混醸|出荷準備|出荷|ラベル貼り|ラベル|醸造|澱引き|おり引き|タンク|樽|発酵|ピジャージュ|ルモンタージュ|洗浄|梱包|試飲|瓶詰め?)/;
+// 草刈りの行には種類（株元・通路・電柵下）を付ける。「草刈り」だけなら株元
 function parseReportLine(line, ctx, fields, plots){
+  const rows=parseReportLineCore(line, ctx, fields, plots);
+  const gk=grassKindFromText(normLine(line));
+  rows.forEach(r=>{if(r.workType==='草刈り')r.grassKind=gk;});
+  return rows;
+}
+function parseReportLineCore(line, ctx, fields, plots){
   let s=normLine(line).replace(/^[・\-•※*\s]+/,'');
   if(!s)return [];
+  for(const [re,to] of WORK_SYNONYMS)s=s.replace(re,to);
   // 作業種別を探す（行内のどこにあってもよい）
-  const wt=WORK_TYPES.find(t=>s.includes(t.label));
+  let wt=WORK_TYPES.find(t=>s.includes(t.label)&&t.label!=='ワイナリー作業');
+  // 「A4区画電柵下 完了」のように作業名がなく電柵下とだけある行は、電柵下の草刈り
+  if(!wt&&/電柵下/.test(s))wt=WORK_TYPES.find(t=>t.label==='草刈り');
+  // 畑の作業名がなく、ワイナリーの言葉がある行 → ワイナリー作業（中身はメモに）
+  if((!wt||wt.label==='その他')&&WINERY_RE.test(s)){
+    const t=WORK_TYPES.find(x=>x.label==='ワイナリー作業');
+    const stm2=s.match(/(完了|進行中|途中|開始|終了)/);
+    const note=s.replace(/(完了|進行中|途中|開始|終了)/g,' ').replace(/\s+/g,' ').trim();
+    return [{fieldId:null, fieldName:'', plotName:'ワイナリー', plotId:null, variety:null, scope:'farm',
+      rawToken:'', workType:t.label, workIcon:t.icon, status:stm2?stm2[1]:'', known:true, noteExtra:note}];
+  }
   if(!wt)return [];
   // 状態（完了/進行中など）
   let status='';
   const stm=s.match(/(完了|進行中|途中|開始|終了)/);
   if(stm)status=stm[1];
+  // ワイナリーの作業：圃場にはひもづけず、書いてある中身（銘柄など）はメモに残す
+  if(WINERY_WORKS.includes(wt.label)){
+    const note=s.split(wt.label).join(' ').replace(/(完了|進行中|途中|開始|終了)/g,' ').replace(/[、\s]+/g,' ').trim().replace(/ /g,'、');
+    return [{fieldId:null, fieldName:'', plotName:'ワイナリー', plotId:null, variety:null, scope:'farm',
+      rawToken:'', workType:wt.label, workIcon:wt.icon, status, known:true, noteExtra:note||''}];
+  }
+  // 区画ごとの状態：区画名のすぐあと（次の区画名や「、」の前）にある状態語（「B9完了B10進行中」「C1完了とC2 進行中」）
+  const tokStatus=tk=>{
+    const re=new RegExp(tk.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![0-9])([^、A-Za-z0-9]*?)(完了|進行中|途中|開始|終了)');
+    const m=s.match(re);return m?m[2]:null;
+  };
+  // 場所のくわしい書き方（電柵下・外側など）は区画ではないので、メモにまわす
+  const QUAL_RE=/(電柵下|電柵|外側|内側|周り|周辺|続き|残り|全面|一部|道沿い?)/g;
+  const quals=[...new Set((s.match(QUAL_RE)||[]))].filter(q=>!/^道沿い?$/.test(q));
   // 作業名・状態の語を行から取り除いた「残り」を、対象の手がかりにする
   let rest=s.split(wt.label).join(' ');
   ['完了','進行中','途中','開始','終了','区画','畑'].forEach(w=>{rest=rest.split(w).join(' ');});
 
+  quals.forEach(q=>{rest=rest.split(q).join(' ');});
   // 圃場名を残りから検出（位置はどこでもよい）
-  let fieldName=null, fieldId=null;
+  let fieldName=null, fieldId=null, fieldAlone=false;
   for(const f of fields){
-    if(rest.includes(f.name)){fieldName=f.name;fieldId=f.id;rest=rest.split(f.name).join(' ');break;}
+    if(rest.includes(f.name)){
+      fieldName=f.name;fieldId=f.id;rest=rest.split(f.name).join(' ');
+      // 「十二町、A4 防除」のように圃場名だけの区切りがあれば、その圃場ぜんぶも対象
+      fieldAlone=s.split('、').some(seg=>seg.replace(/区画|畑/g,'').trim()===f.name);
+      break;
+    }
   }
   // 圃場が書かれていなければ、直前の行の圃場を引き継ぐ（後で区画から上書きされることもある）
   if(!fieldId && ctx.fieldId){fieldName=ctx.fieldName;fieldId=ctx.fieldId;}
 
-  // 残りを区画トークンに分割
-  const tokens=rest.split(/[、\s]+/).map(t=>t.trim()).filter(Boolean);
+  // 残りを区画トークンに分割（「PN・SB・SM」の・も区切り）
+  const tokens=rest.split(/[、\s・\/／]+|と(?=[A-Za-z0-9])/).map(t=>t.trim().replace(/^と/,'')).filter(Boolean);
   const rows=[];
   let usedFieldId=fieldId, usedFieldName=fieldName;
+  const qnote=quals.join('・');
+  if(fieldAlone&&tokens.length){
+    rows.push({fieldId, fieldName, plotName:'圃場ぜんぶ', plotId:null, variety:null, scope:'field',
+      rawToken:'', workType:wt.label, workIcon:wt.icon, status, known:true, noteExtra:qnote});
+    // 残りの区画は、区画名から圃場を見つけなおす
+    usedFieldId=null; usedFieldName=null;
+  }
+  // 品種の略号（A4 PN のように区画のあとに書く）は、直前の区画の品種として扱う
+  let lastPlotRow=null, lastPlotUsed=false;
 
   // 区画トークンが無い（例：「余川 防除」）→ 圃場ぜんぶに対する作業として1件
   if(!tokens.length){
@@ -4435,11 +4644,31 @@ function parseReportLine(line, ctx, fields, plots){
         plotName:'圃場ぜんぶ', plotId:null, variety:null, scope:'field',
         rawToken:'', workType:wt.label, workIcon:wt.icon, status, known:true});
       ctx.fieldName=usedFieldName;ctx.fieldId=usedFieldId;
+    }else{
+      // 「・防除」だけ：圃場が書かれていない農園全体の作業として1件（あとで行を押して圃場をえらべる）
+      rows.push({fieldId:null, fieldName:'', plotName:'農園全体', plotId:null, variety:null, scope:'farm',
+        rawToken:'', workType:wt.label, workIcon:wt.icon, status, known:true});
     }
     return rows;
   }
 
   for(const tk of tokens){
+    const vName=varietyFromToken(tk);
+    if(vName&&lastPlotRow){
+      if(!lastPlotUsed){lastPlotRow.variety=vName;lastPlotRow.scope='variety';lastPlotUsed=true;}
+      else{const cp={...lastPlotRow,variety:vName};rows.push(cp);}
+      continue;
+    }
+    // 「十二町 ch 摘芯」：圃場＋品種 → その圃場でその品種がある区画ぜんぶ
+    if(vName&&usedFieldId){
+      const cands=plots.filter(p=>p.field_id===usedFieldId&&(p.varieties||[]).includes(vName));
+      if(cands.length){
+        cands.forEach(p=>rows.push({fieldId:usedFieldId, fieldName:usedFieldName, plotName:p.name, plotId:p.id,
+          variety:vName, scope:'variety', rawToken:tk, workType:wt.label, workIcon:wt.icon,
+          status:tokStatus(tk)||status, known:true, noteExtra:qnote}));
+        continue;
+      }
+    }
     for(let raw of expandPlotToken(tk)){
       // まず現在の圃場で照合
       let matched=matchPlot(raw, usedFieldId, plots);
@@ -4461,7 +4690,8 @@ function parseReportLine(line, ctx, fields, plots){
         variety: matched.variety||null,
         scope: matched.variety?'variety':(matched.plotId?'plot':'field'),
         rawToken: raw,
-        workType:wt.label,workIcon:wt.icon,status,known:!!matched.plotId});
+        workType:wt.label,workIcon:wt.icon,status:tokStatus(raw)||tokStatus(tk)||status,known:!!matched.plotId,noteExtra:qnote});
+      if(matched.plotId&&!matched.variety){lastPlotRow=rows[rows.length-1];lastPlotUsed=false;}else lastPlotRow=null;
     }
   }
   // 文脈を更新（次の行が圃場省略でも引き継げるよう）
@@ -4530,15 +4760,17 @@ function parseOneReport(lines, fields, plots){
     if(m){dateStr=`${m[1]}-${String(m[2]).padStart(2,'0')}-${String(m[3]).padStart(2,'0')}`;break;}
   }
   const dateGuessed=!dateStr;
-  if(!dateStr)dateStr=new Date().toISOString().split('T')[0];
+  if(!dateStr)dateStr=localISO();
   // 天気
   let weather=null, weatherLine=-1;
   for(const [li,ln] of lines.entries()){
     const n=normLine(ln);
-    const tm=n.match(/(-?\d{1,2})\s*〜\s*(-?\d{1,2})\s*℃?/);
+    // 「32℃〜23℃」「25-33℃」もそろえて読む
+    const nt=n.replace(/℃/g,'').replace(/(\d)\s*[-－ー〜]\s*(\d)/,'$1〜$2');
+    const tm=nt.match(/(-?\d{1,2})\s*〜\s*(-?\d{1,2})/);
     const hasWord=/(晴|曇|雨|雪|快晴)/.test(n);
     if(hasWord||tm){
-      const condM=n.match(/[^\d、,]*?(晴れ?[のち時々一時]*[晴曇雨雪]*|曇り?[のち時々一時]*[晴曇雨雪]*|雨[のち時々一時]*[晴曇雨雪]*|雪|快晴)/);
+      const condM=n.match(/[^\d、,]*?(晴れ?[のち時々一時]*[晴曇雨雪雷]*[雨り]?|曇り?[のち時々一時]*[晴曇雨雪雷]*[雨り]?|雷?雨[のち時々一時]*[晴曇雨雪雷]*|雪|快晴)/);
       let cond=condM?condM[1]:(hasWord?n.replace(/[\d〜～~℃\s、,].*/,''):null);
       let tmax=null,tmin=null;
       if(tm){tmax=parseInt(tm[1]);tmin=parseInt(tm[2]);if(tmax<tmin){const t=tmax;tmax=tmin;tmin=t;}}
@@ -4546,9 +4778,19 @@ function parseOneReport(lines, fields, plots){
     }
   }
   // 作業（作業として読めなかった行は others に残して、画面で見せる）
+  // LINE WORKS のテンプレート日報なら「本日の作業内容」の欄だけを読む（所見の文章や、その他の醸造作業は読まない）
+  const SEC_HEADS=/^(テンプレート|Template|農園日報|作成者|Writer|日付|Date|担当者|選択型項目|その他|Others?|天候、?気温など|本日の作業内容|所見|明日の予定|備考)$/i;
+  const heads=lines.map(ln=>normLine(ln).replace(/[:：]$/,''));
+  const workStart=heads.findIndex(h=>h==='本日の作業内容');
+  let inWork=workStart<0?null:false; // null＝欄の区切りがない日報（ぜんぶ読む）
   const ctx={fieldName:null,fieldId:null};
   let rows=[];const others=[];
   lines.forEach((ln,li)=>{
+    const h=heads[li];
+    if(SEC_HEADS.test(h)){if(inWork!==null)inWork=(li===workStart);return;}
+    if(inWork===false)return;
+    // 区切りのない日報でも、長い文章（所見など）は作業として読まない
+    if(inWork===null&&h.length>45&&/。/.test(h))return;
     const got=parseReportLine(ln, ctx, fields, plots);
     if(got.length){rows=rows.concat(got);return;}
     const n=normLine(ln).replace(/^[・\-•※*\s]+/,'');
@@ -4559,7 +4801,8 @@ function parseOneReport(lines, fields, plots){
 }
 // 同じ日・同じ作業・同じ区画（区画なしなら同じ圃場）の記録がもうあるか
 function isImportDup(r, date, works){
-  return works.some(w=>w.work_date===date&&w.work_type===r.workType&&(
+  return works.some(w=>w.work_date===date&&w.work_type===r.workType&&
+    (r.workType!=='草刈り'||grassKindOf(w)===(r.grassKind||'kabumoto'))&&(
     r.plotId? w.plot_id===r.plotId :
     (!w.plot_id&&w.field_id===(r.fieldId||null)&&(w.import_plot_name||null)===(r.known?null:(r.plotName||null)))
   ));
@@ -4655,9 +4898,9 @@ async function renderImportPreview(){
     // 圃場×作業×状態でグループ化（行の元indexを保持）
     const groups=[];
     day.rows.forEach((r,i)=>{
-      const gk=`${r.fieldId||'none'}__${r.workType}__${r.status||''}`;
+      const gk=`${r.fieldId||'none'}__${r.workType}__${r.status||''}__${r.grassKind||''}`;
       let g=groups.find(x=>x.key===gk);
-      if(!g){g={key:gk, fieldId:r.fieldId, fieldName:r.fieldName, workType:r.workType, workIcon:r.workIcon, status:r.status, items:[]};groups.push(g);}
+      if(!g){g={key:gk, fieldId:r.fieldId, fieldName:r.fieldName, workType:r.workType, workIcon:r.workIcon, status:r.status, grassKind:r.grassKind, items:[]};groups.push(g);}
       g.items.push({r,i});
     });
 
@@ -4715,9 +4958,9 @@ async function renderImportPreview(){
         <div class="imp-row-tap" onclick="impEditOpen('${di}-g${gi}')">
           <div class="imp-row-badge">${g.workIcon}</div>
           <div class="imp-row-info">
-            <div class="imp-row-target">${g.fieldName||'圃場不明'}</div>
+            <div class="imp-row-target">${g.fieldName||(g.items.every(it=>it.r.scope==='farm')?'圃場の指定なし':'圃場不明')}</div>
             <div class="imp-plot-chips">${chips}</div>
-            <div class="imp-row-meta">${g.workType}${g.status?' ・ '+g.status:''}</div>
+            <div class="imp-row-meta">${g.workType}${g.workType==='草刈り'&&g.grassKind?`（${GRASS_KINDS[g.grassKind].label}）`:''}${g.status?' ・ '+g.status:''}</div>
           </div>
           <div class="imp-row-edit">✎</div>
         </div>
@@ -4843,8 +5086,9 @@ async function commitImport(){
         scope:r.scope||(r.plotId?'plot':'field'), variety:r.variety||null,
         work_date:day.date, work_type:r.workType,
         stage:'', weather:w?{...w}:null,
-        comment:(r.known?'':`日報取込：${r.fieldName||''}${r.plotName}`)+(r.status?(r.known?'日報取込 ・ ':' ・ ')+r.status:'')+(r.noteExtra?' ・ '+r.noteExtra:''),
+        comment:[r.known?'日報取込':`日報取込：${r.fieldName||''}${r.plotName}`, r.status||'', r.noteExtra||''].filter(Boolean).join(' ・ '),
         import_plot_name:r.known?null:r.plotName,
+        grass_kind:r.workType==='草刈り'?(r.grassKind||'kabumoto'):null,
         spray:r.spray&&r.spray.agent?{...r.spray}:null, spray_id:sprayIdOf[i]||null,
         iso_year:iso.year, iso_week:iso.week, created_at:new Date().toISOString()};
       await dbPut('work_records',rec);
@@ -4957,7 +5201,7 @@ async function init(){
     try{await loadCustomVarieties();}catch(e){console.error('customVarieties',e);}
     try{await loadWorkTemplates();}catch(e){console.error('templates',e);}
     buildWorkTypeGrid();
-    const today=new Date().toISOString().split('T')[0];
+    const today=localISO();
     ['work-date','harvest-date'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=today;});
     try{await renderDashboard();}catch(e){
       console.error('dashboard',e);
